@@ -224,9 +224,10 @@ combined change. Keep the gallery → review → runtime → parity → playtest
    Freezer sliding, boss-arena exceptions, and the final boss remain explicit
    later work. The runtime queue now begins Patio 1 → Patio 2 → Dining Room 1 →
    Dining Room 2, with generated biome and roster profiles sourced from
-   `data/biomes.json`. Patio deliberately reuses Dining Room presentation until
-   its visual pilot is approved. Bank 1 is frozen at 241 free bytes; the first
-   Patio content pass will introduce the documented MBC5 bank layout.
+   `data/biomes.json`. The approved Patio atlas, fixture vocabulary, host-side
+   seeded composer, 256-seed gallery, and exhaustive validation are complete.
+   Next, port Patio composition to RGBDS and prove fixed-seed parity before
+   changing production presentation.
 
 Do not replace free-floating traversal platforms wholesale while dressing rooms.
 Floor-level furniture cannot supply the same ascent routes; replacing those

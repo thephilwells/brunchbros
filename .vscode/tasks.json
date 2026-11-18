@@ -184,6 +184,13 @@
       "problemMatcher": []
     },
     {
+      "label": "Generate Patio Seeded Level",
+      "type": "shell",
+      "command": "node",
+      "args": ["tools/generate-patio-seeded-level.mjs", "--seed", "0", "--level-kind", "patio_1"],
+      "problemMatcher": []
+    },
+    {
       "label": "Generate Room Variant Playtest",
       "type": "shell",
       "command": "node",
@@ -280,6 +287,13 @@
       "problemMatcher": []
     },
     {
+      "label": "Verify Patio Composition",
+      "type": "shell",
+      "command": "node",
+      "args": ["tools/verify-patio-composition.mjs"],
+      "problemMatcher": []
+    },
+    {
       "label": "Verify Dining Room Furniture",
       "type": "shell",
       "command": "node",
@@ -350,6 +364,13 @@
       "problemMatcher": []
     },
     {
+      "label": "Generate Patio Level Gallery",
+      "type": "shell",
+      "command": "node",
+      "args": ["tools/generate-level-gallery.mjs", "--biome", "patio", "--level-kind", "alternating", "--seed", "0", "--count", "256", "--out", "build/level-gallery/patio"],
+      "problemMatcher": []
+    },
+    {
       "label": "Convert Chef Frames",
       "type": "shell",
       "command": "for f in chef_idle0 chef_idle1 chef_walk0 chef_walk1 chef_walk2 chef_walk3 chef_walk4 chef_walk5 chef_jump chef_ascent chef_crouch chef_ledge chef_attack_windup chef_attack_strike chef_attack_recovery chef_death pan_attack_windup pan_attack_strike pan_attack_recovery; do rgbgfx -c dmg=E4 -o build/$f.2bpp gfx/$f.png; done",
@@ -405,7 +426,7 @@
     {
       "label": "Build ROM",
       "dependsOrder": "sequence",
-      "dependsOn": ["Generate Structural Pilot", "Generate Biome Profiles", "Generate Dining Room", "Generate Patio", "Generate Patio Playtest", "Generate Chef Attack", "Generate HUD", "Generate WEINER", "Generate Enemy Destruction", "Generate BURGER", "Generate PANCAKE", "Generate FRIED_EGG", "Generate ICE_CUBE", "Generate Treasure Egg", "Generate Treasure Egg Playtest", "Generate Chef HEAVE", "Generate HEAVE Playtest", "Generate Mob Impact Playtest", "Generate Room Template Fixture", "Generate Room Template Playtest", "Generate Seeded Level", "Generate Room Variant Playtest", "Convert Dining Room", "Convert Patio", "Convert HUD", "Convert WEINER", "Convert Enemy Destruction", "Convert BURGER", "Convert PANCAKE", "Convert FRIED_EGG", "Convert ICE_CUBE", "Convert Treasure Egg", "Convert Chef HEAVE", "Verify Dining Room", "Verify Patio", "Verify Dining Room Furniture", "Verify Dining Room Background", "Verify Dining Room Wallpaper", "Verify Dining Room Composition", "Verify Room Templates", "Verify Room Template Playtest", "Verify Seeded Level", "Verify Room Variant Playtest", "Convert Chef Frames", "Assemble", "Link", "Fix", "Verify Runtime Mob Selector"],
+      "dependsOn": ["Generate Structural Pilot", "Generate Biome Profiles", "Generate Dining Room", "Generate Patio", "Generate Patio Playtest", "Generate Chef Attack", "Generate HUD", "Generate WEINER", "Generate Enemy Destruction", "Generate BURGER", "Generate PANCAKE", "Generate FRIED_EGG", "Generate ICE_CUBE", "Generate Treasure Egg", "Generate Treasure Egg Playtest", "Generate Chef HEAVE", "Generate HEAVE Playtest", "Generate Mob Impact Playtest", "Generate Room Template Fixture", "Generate Room Template Playtest", "Generate Seeded Level", "Generate Room Variant Playtest", "Convert Dining Room", "Convert Patio", "Convert HUD", "Convert WEINER", "Convert Enemy Destruction", "Convert BURGER", "Convert PANCAKE", "Convert FRIED_EGG", "Convert ICE_CUBE", "Convert Treasure Egg", "Convert Chef HEAVE", "Verify Dining Room", "Verify Patio", "Verify Patio Composition", "Verify Dining Room Furniture", "Verify Dining Room Background", "Verify Dining Room Wallpaper", "Verify Dining Room Composition", "Verify Room Templates", "Verify Room Template Playtest", "Verify Seeded Level", "Verify Room Variant Playtest", "Convert Chef Frames", "Assemble", "Link", "Fix", "Verify Runtime Mob Selector"],
       "group": {
         "kind": "build",
         "isDefault": true

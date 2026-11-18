@@ -56,6 +56,10 @@ const BACKGROUND_BLOCKING_RESERVATIONS = RESERVATION_PORT | RESERVATION_WIDE_SEA
 const ENCOUNTER_BLOCKING_RESERVATIONS = RESERVATION_PORT | RESERVATION_WIDE_SEAM | RESERVATION_SPAWN | RESERVATION_EXIT | RESERVATION_LEDGE_CATCH;
 const ONE_WAY_TILES = new Set([50, 51, 52, 53, 57, 58, 63, 77, 78, 112, 113, 114]);
 
+function isOneWayTile(level, tile) {
+  return ONE_WAY_TILES.has(tile) || (level.oneWayTileIds ?? []).includes(tile);
+}
+
 function mixSelection(seed, room, salt) {
   let state = ((seed || 0xace1) ^ ((room + 1) * 0x9e37) ^ salt) & 0xffff;
   state = (state ^ state << 7) & 0xffff;
@@ -389,7 +393,7 @@ function mobCandidates(level, room, mob, occupiedFurniture, occupiedMobs = new S
   };
   const burgerSupport = (x, y) => {
     const index = y * LEVEL_WIDTH + x;
-    return (solidSupport(x, y) || ONE_WAY_TILES.has(level.tiles[index])) && !(level.placementReservationMask[index] & ENCOUNTER_BLOCKING_RESERVATIONS);
+    return (solidSupport(x, y) || isOneWayTile(level, level.tiles[index])) && !(level.placementReservationMask[index] & ENCOUNTER_BLOCKING_RESERVATIONS);
   };
   for (let y = roomY; y + mob.height < roomY + ROOM_HEIGHT; y++) {
     for (let x = roomX; x + mob.width <= roomX + ROOM_WIDTH; x++) {
@@ -401,7 +405,7 @@ function mobCandidates(level, room, mob, occupiedFurniture, occupiedMobs = new S
         }
         const leftIndex = bodyY * LEVEL_WIDTH + x - 1;
         const rightIndex = bodyY * LEVEL_WIDTH + x + mob.width;
-        if (level.structuralTiles[leftIndex] !== 17 || ONE_WAY_TILES.has(level.tiles[leftIndex]) || level.structuralTiles[rightIndex] !== 17 || ONE_WAY_TILES.has(level.tiles[rightIndex])) valid = false;
+        if (level.structuralTiles[leftIndex] !== 17 || isOneWayTile(level, level.tiles[leftIndex]) || level.structuralTiles[rightIndex] !== 17 || isOneWayTile(level, level.tiles[rightIndex])) valid = false;
       }
       if (!valid) continue;
       if (mob.id === 'pancake' || mob.id === 'disco_fry') {
@@ -523,7 +527,7 @@ function treasureCandidates(level, room, occupied) {
       for (let supportX = x; supportX < x + TREASURE_MANIFEST.width; supportX++) {
         const index = (y + TREASURE_MANIFEST.height) * LEVEL_WIDTH + supportX;
         const tile = level.structuralTiles[index];
-        if (!((tile >= 1 && tile <= 16) || ONE_WAY_TILES.has(level.tiles[index]))) valid = false;
+        if (!((tile >= 1 && tile <= 16) || isOneWayTile(level, level.tiles[index]))) valid = false;
       }
       if (valid) candidates.push({ room, x, y });
     }

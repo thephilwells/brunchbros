@@ -4,6 +4,22 @@ Short, dated records of engineering decisions actually made. Newest first.
 
 ---
 
+## 2026-11-18 — Patio host composition precedes the RGBDS port
+
+**Decision:** Patio uses the shared 4×4 topology, reservations, traversal,
+mob, and treasure contracts with Patio-specific structural ledges, furniture,
+background fixtures, clouds, and a bottom-world shrub/fence horizon. Optional
+furniture yields deterministically when a full furnishing set would prevent a
+required mob or treasure population.
+
+**Why:** The accepted Patio vocabulary can be reviewed across seeded worlds
+without changing production or weakening hard encounter, key, heart, and
+traversal guarantees.
+
+**Status:** Host composition passes both Patio profiles across all 65,536
+seeds. Production remains on the Dining Room runtime composer until fixed-seed
+RGBDS parity is complete.
+
 ## 2026-11-11 — Level progression and biome profiles are data-driven
 
 **Decision:** `data/biomes.json` owns the ordered run queue, biome ownership,

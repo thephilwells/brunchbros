@@ -7,6 +7,7 @@ import {
   topologySignature,
 } from './lib/level-generation.mjs';
 import { composeDiningRoom } from './lib/dining-room-composition.mjs';
+import { composePatio } from './lib/patio-composition.mjs';
 
 const biomeManifest = JSON.parse(readFileSync('data/biomes.json', 'utf8'));
 const levelKinds = new Set(biomeManifest.runSequence);
@@ -24,7 +25,7 @@ function readArguments(args) {
     else if (name === '--out') options.out = value;
     else throw new Error(`Unknown argument ${name}`);
   }
-  if (!['prototype', 'dining_room'].includes(options.biome)) throw new Error('Only prototype and dining_room presentation profiles are available');
+  if (!['prototype', 'dining_room', 'patio'].includes(options.biome)) throw new Error('Unknown presentation profile');
   if (options.levelKind !== 'progression' && options.levelKind !== 'alternating' && !levelKinds.has(options.levelKind)) throw new Error(`Unknown level kind ${options.levelKind}`);
   if (!Number.isInteger(options.seed) || options.seed < 0 || options.seed > 0xffff) throw new Error('Seed must be an integer from 0 through 65535');
   if (!Number.isInteger(options.count) || options.count < 1 || options.count > 0x10000) throw new Error('Count must be an integer from 1 through 65536');
@@ -52,10 +53,13 @@ function renderGallery(levels, summary) {
     const keyEggs = level.treasurePlacements.filter(placement => placement.contents === 'key').length;
     return `<article class="card ${status}"><header><strong>Seed ${level.seed}</strong><span>${level.levelKind} · ${status} · ${level.criticalRouteLength} critical</span></header>${levelToSvg(level)}<p>columns ${level.columns.join(' → ')} · ${horizontalDominoes}H/${verticalDominoes}V dominoes · ${boundaryRooms} boundary · ${reservedCells} reserved · ${level.backgroundPlacements.length} background · ${level.furniturePlacements.length} furniture · ${level.wallpaperPlacements.length} motifs · ${level.mobPlacements.length}/${level.mobPopulationTarget} mobs · ${heartEggs} heart/${keyEggs} key eggs</p><footer><a href="levels/${name}.tmx">TMX</a><a href="levels/${name}.json">JSON</a></footer></article>`;
   }).join('\n');
+  const legend = summary.biome === 'patio'
+    ? 'Red line: guaranteed route. Reservation overlay: blue critical room, amber port, purple wide seam, red ledge room, green spawn, black exit. Background: green trellis, gold string lights, red exit awning. Furniture: orange café table, yellow chair, green bench, blue planter. Orange capsules are WEINERs; striped squares are BURGERs. Egg outlines are treasure containers; red centers contain hearts and gold centers contain keys. ○ is spawn; ■ is exit.'
+    : 'Red line: guaranteed route. Reservation overlay: blue critical room, amber port, purple wide seam, red ledge room, green spawn, black exit. Background: purple menu, cyan mirror, pink clock, gold sconce, brown hatch. Furniture: orange table, yellow chair, green booth, blue counter. Pale dots are wallpaper motifs; orange capsules are WEINERs; striped squares are BURGERs; yolk circles are FRIED_EGGs; blue squares are ICE_CUBEs. Egg outlines are treasure containers; red centers contain hearts and gold centers contain keys. ○ is spawn; ■ is exit.';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Brunch Bros level gallery</title><style>
 :root{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#172018;background:#e8edd8}body{margin:20px}h1{margin-bottom:4px}.summary{margin:0}.legend{margin:4px 0 20px;color:#536052}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.card{background:#fff;border:2px solid #536b49;border-radius:8px;padding:10px;box-shadow:0 2px 5px #0002}.card.invalid{border-color:#b52626}.card header,.card footer{display:flex;justify-content:space-between;gap:10px}.card header span,.card p{color:#536052;font-size:12px}.card svg{display:block;width:100%;margin:8px 0;image-rendering:pixelated}.card footer{justify-content:flex-start}.card a{color:#234c86}</style></head><body>
-<h1>Brunch Bros level gallery</h1><p class="summary">${summary.count} seeds from ${summary.firstSeed}; ${summary.validCount} valid; ${summary.uniqueTopologyCount} unique macro topologies; ${summary.backgroundPlacementCount} background fixtures; ${summary.furniturePlacementCount} furniture placements; ${summary.wallpaperPlacementCount} wallpaper motifs; ${summary.mobPlacementCount} mob spawns; ${summary.treasurePlacementCount} treasure eggs.</p><p class="legend">Red line: guaranteed route. Reservation overlay: blue critical room, amber port, purple wide seam, red ledge room, green spawn, black exit. Background: purple menu, cyan mirror, pink clock, gold sconce, brown hatch. Furniture: orange table, yellow chair, green booth, blue counter. Pale dots are wallpaper motifs; orange capsules are WEINERs; striped squares are BURGERs; yolk circles are FRIED_EGGs; blue squares are ICE_CUBEs. Egg outlines are treasure containers; red centers contain hearts and gold centers contain keys. ○ is spawn; ■ is exit.</p><main class="gallery">${cards}</main></body></html>
+<h1>Brunch Bros ${summary.biome} level gallery</h1><p class="summary">${summary.count} seeds from ${summary.firstSeed}; ${summary.validCount} valid; ${summary.uniqueTopologyCount} unique macro topologies; ${summary.backgroundPlacementCount} background fixtures; ${summary.furniturePlacementCount} furniture placements; ${summary.wallpaperPlacementCount} wallpaper motifs; ${summary.mobPlacementCount} mob spawns; ${summary.treasurePlacementCount} treasure eggs.</p><p class="legend">${legend}</p><main class="gallery">${cards}</main></body></html>
 `;
 }
 
@@ -63,15 +67,16 @@ const options = readArguments(process.argv.slice(2));
 const outputDirectory = resolve(options.out);
 const levelsDirectory = resolve(outputDirectory, 'levels');
 mkdirSync(levelsDirectory, { recursive: true });
-const tilesetSource = relative(levelsDirectory, resolve('gfx/dining_room.tsx')).replaceAll('\\', '/');
+const tilesetSource = relative(levelsDirectory, resolve(`gfx/${options.biome === 'patio' ? 'patio' : 'dining_room'}.tsx`)).replaceAll('\\', '/');
 
 const levels = [];
 for (let offset = 0; offset < options.count; offset++) {
   const seed = (options.seed + offset) & 0xffff;
+  const profilePrefix = options.biome === 'patio' ? 'patio' : 'dining_room';
   const levelKind = options.levelKind === 'progression'
-    ? biomeManifest.runSequence[offset % biomeManifest.runSequence.length]
-    : options.levelKind === 'alternating' ? `dining_room_${offset % 2 + 1}` : options.levelKind;
-  const level = composeDiningRoom(generateLevel(seed), levelKind);
+    ? options.biome === 'patio' ? `patio_${offset % 2 + 1}` : biomeManifest.runSequence[offset % biomeManifest.runSequence.length]
+    : options.levelKind === 'alternating' ? `${profilePrefix}_${offset % 2 + 1}` : options.levelKind;
+  const level = options.biome === 'patio' ? composePatio(generateLevel(seed), levelKind) : composeDiningRoom(generateLevel(seed), levelKind);
   levels.push(level);
   const name = String(seed).padStart(5, '0');
   writeFileSync(resolve(levelsDirectory, `${name}.tmx`), levelToTmx(level, tilesetSource));
@@ -81,7 +86,7 @@ for (let offset = 0; offset < options.count; offset++) {
 const failures = levels.filter(level => !level.validation.valid || !level.compositionValidation.valid).map(level => ({ seed: level.seed, errors: [...level.validation.errors, ...level.compositionValidation.errors] }));
 const portEntries = levels.flatMap(level => level.roomPorts);
 const summary = {
-  version: 9,
+  version: 10,
   biome: options.biome,
   levelKind: options.levelKind,
   firstSeed: options.seed,
@@ -105,6 +110,7 @@ const summary = {
   furnitureComponents: histogram(levels.flatMap(level => level.furniturePlacements), placement => placement.component),
   wallpaperPlacementCount: levels.reduce((total, level) => total + level.wallpaperPlacements.length, 0),
   wallpaperPlacementsPerLevel: histogram(levels, level => level.wallpaperPlacements.length),
+  landscapePlacementCount: levels.reduce((total, level) => total + (level.landscapePlacements?.length ?? 0), 0),
   mobPlacementCount: levels.reduce((total, level) => total + level.mobPlacements.length, 0),
   mobPlacementsPerLevel: histogram(levels, level => level.mobPlacements.length),
   mobPopulationTargets: histogram(levels, level => level.mobPopulationTarget),

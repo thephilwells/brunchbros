@@ -94,9 +94,9 @@ generation lives in bank 2:
   and `LevelProgressionIndex`, loads the corresponding `CurrentLevelKind` and
   `CurrentBiome`, and
   calls `LoadCurrentLevel`. The current progression table alternates
-  `PATIO_1`, `PATIO_2`, `DINING_ROOM_1`, and `DINING_ROOM_2`. Patio temporarily
-  uses the Dining Room visual and generation profiles while selecting its own
-  encounter rosters.
+  `PATIO_1`, `PATIO_2`, `DINING_ROOM_1`, and `DINING_ROOM_2`. Production Patio
+  levels still use the Dining Room runtime composer while selecting their own
+  encounter rosters; the host composer now owns the approved Patio profile.
 - **`UpdateSprites`** — projects `PlayerX`/`PlayerY` (world coordinates)
   into the four shadow-OAM entries that make up the 16×16 player and, while attacking,
   the adjacent four-entry pan composite, converting to
@@ -210,8 +210,11 @@ Exit descent reloads a freshly seeded level through the shared level-load path.
 `data/biomes.json` owns the ordered queue, biome profiles, and level-specific
 encounter eligibility. Generated `LevelProgression` and
 `LevelMobRosterPointers` tables map each global level kind to its biome and
-encounter roster. Patio currently dispatches to the shared Dining Room
-generator as an explicit prototype profile. See
+encounter roster. The host-side Patio composer retiles structural one-way
+ledges, applies Patio furniture and background manifests, adds its outdoor
+landscape, and preserves the shared reservation, mob, treasure, and traversal
+contracts. Production still dispatches Patio to the shared Dining Room runtime
+generator until the RGBDS composition port. See
 `notes/2026-11-11-biome-architecture-budget.md` for the current bank budget.
 
 ## World vs. screen coordinates

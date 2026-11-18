@@ -15,9 +15,9 @@
     {
       "id": "patio",
       "profiles": {
-        "tiles": "dining_room_prototype",
-        "dressing": "dining_room_prototype",
-        "roomTemplates": "dining_room_prototype",
+        "tiles": "patio",
+        "dressing": "patio",
+        "roomTemplates": "dining_room",
         "generation": "shared_4x4"
       },
       "levelKinds": [

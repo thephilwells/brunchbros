@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "biome": "patio",
+  "backgroundTile": 17,
+  "cloud": {
+    "width": 3,
+    "height": 1,
+    "tiles": [[18, 19, 20]],
+    "selectionSalt": 21271
+  },
+  "horizon": {
+    "railTopTile": 36,
+    "railFillTile": 37,
+    "postTopTile": 40,
+    "postFillTile": 41,
+    "divotTile": 42,
+    "postStride": 10,
+    "divotStride": 11
+  }
+}

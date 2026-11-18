@@ -535,11 +535,17 @@ export function levelToTmx(level, tilesetSource) {
 
 export function levelToSvg(level) {
   let solidPath = '';
+  let oneWayPath = '';
   for (let index = 0; index < level.tiles.length; index++) {
     if (level.tiles[index] >= 1 && level.tiles[index] <= 16) {
       const x = index % LEVEL_WIDTH;
       const y = Math.floor(index / LEVEL_WIDTH);
       solidPath += `M${x} ${y}h1v1h-1z`;
+    }
+    if (level.structuralTiles?.[index] === 50 || level.presentationProfile === 'patio' && [43, 44, 45].includes(level.structuralTiles?.[index])) {
+      const x = index % LEVEL_WIDTH;
+      const y = Math.floor(index / LEVEL_WIDTH);
+      oneWayPath += `M${x} ${y + .3}h1v.18h-1z`;
     }
   }
   const reservationPaths = { critical: '', port: '', wide: '', spawn: '', exit: '', ledge: '' };
@@ -564,6 +570,10 @@ export function levelToSvg(level) {
     dining_chair: '#e6c64b',
     dining_booth: '#3a9d74',
     dining_counter: '#3f8fbd',
+    patio_cafe_table: '#e39b31',
+    patio_chair: '#e6c64b',
+    patio_bench: '#3a9d74',
+    patio_planter: '#3f8fbd',
   };
   const backgroundColors = {
     menu_board: '#7d4e9e',
@@ -571,7 +581,13 @@ export function levelToSvg(level) {
     wall_clock: '#d65f8d',
     wall_sconce: '#f0b94c',
     serving_hatch: '#95643f',
+    patio_exit_awning: '#c95f4c',
+    patio_string_lights: '#f0b94c',
+    patio_trellis_vine: '#4c8a5c',
   };
+  const landscapeOverlay = (level.landscapePlacements ?? []).map(placement => placement.component === 'patio_cloud'
+    ? `<g fill="#f7f4da" fill-opacity=".78"><ellipse cx="${placement.x + .8}" cy="${placement.y + .62}" rx=".72" ry=".28"/><ellipse cx="${placement.x + 1.5}" cy="${placement.y + .46}" rx=".8" ry=".38"/><ellipse cx="${placement.x + 2.2}" cy="${placement.y + .62}" rx=".72" ry=".28"/></g>`
+    : `<rect x="${placement.x}" y="${placement.y}" width="${placement.width}" height="${placement.height}" fill="#527746" fill-opacity=".78"/>`).join('');
   const backgroundOverlay = (level.backgroundPlacements ?? []).map(placement => `<rect x="${placement.x + .14}" y="${placement.y + .14}" width="${placement.width - .28}" height="${placement.height - .28}" fill="${backgroundColors[placement.component] ?? '#fff'}" fill-opacity=".7" stroke="#172018" stroke-width=".12"/>`).join('');
   const furnitureOverlay = (level.furniturePlacements ?? []).map(placement => `<rect x="${placement.x + .08}" y="${placement.y + .08}" width="${placement.width - .16}" height="${placement.height - .16}" fill="${furnitureColors[placement.component] ?? '#fff'}" fill-opacity=".82" stroke="#172018" stroke-width=".16"/>`).join('');
   const wallpaperOverlay = (level.wallpaperPlacements ?? []).map(placement => `<circle cx="${placement.x + .5}" cy="${placement.y + .5}" r=".25" fill="#f4f0a6" stroke="#172018" stroke-width=".1"/>`).join('');
@@ -587,7 +603,8 @@ export function levelToSvg(level) {
   const routePoints = level.criticalRoute.map(room => `${(room % GRID_WIDTH) * ROOM_WIDTH + ROOM_WIDTH / 2},${Math.floor(room / GRID_WIDTH) * ROOM_HEIGHT + ROOM_HEIGHT / 2}`).join(' ');
   const spawn = level.spawnRoom;
   const exit = level.exitRoom;
-  return `<svg viewBox="0 0 ${LEVEL_WIDTH} ${LEVEL_HEIGHT}" role="img" aria-label="Seed ${level.seed} connectivity map"><rect width="40" height="32" fill="#cadb94"/><path d="${solidPath}" fill="#354f34"/>${reservationOverlay}${backgroundOverlay}${furnitureOverlay}${wallpaperOverlay}${mobOverlay}${treasureOverlay}<path d="M10 0V32M20 0V32M30 0V32M0 8H40M0 16H40M0 24H40" fill="none" stroke="#789064" stroke-width=".12"/><polyline points="${routePoints}" fill="none" stroke="#c13d3d" stroke-width=".6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${(spawn % GRID_WIDTH) * ROOM_WIDTH + ROOM_WIDTH / 2}" cy="${Math.floor(spawn / GRID_WIDTH) * ROOM_HEIGHT + ROOM_HEIGHT / 2}" r="1.2" fill="#fff" stroke="#17351d" stroke-width=".35"/><rect x="${(exit % GRID_WIDTH) * ROOM_WIDTH + ROOM_WIDTH / 2 - 1}" y="${Math.floor(exit / GRID_WIDTH) * ROOM_HEIGHT + ROOM_HEIGHT / 2 - 1}" width="2" height="2" fill="#111" stroke="#fff" stroke-width=".3"/></svg>`;
+  const background = level.presentationProfile === 'patio' ? '#b9d7dd' : '#cadb94';
+  return `<svg viewBox="0 0 ${LEVEL_WIDTH} ${LEVEL_HEIGHT}" role="img" aria-label="Seed ${level.seed} connectivity map"><rect width="40" height="32" fill="${background}"/>${landscapeOverlay}<path d="${solidPath}" fill="#354f34"/><path d="${oneWayPath}" fill="#dce8b1"/>${reservationOverlay}${backgroundOverlay}${furnitureOverlay}${wallpaperOverlay}${mobOverlay}${treasureOverlay}<path d="M10 0V32M20 0V32M30 0V32M0 8H40M0 16H40M0 24H40" fill="none" stroke="#789064" stroke-width=".12"/><polyline points="${routePoints}" fill="none" stroke="#c13d3d" stroke-width=".6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${(spawn % GRID_WIDTH) * ROOM_WIDTH + ROOM_WIDTH / 2}" cy="${Math.floor(spawn / GRID_WIDTH) * ROOM_HEIGHT + ROOM_HEIGHT / 2}" r="1.2" fill="#fff" stroke="#17351d" stroke-width=".35"/><rect x="${(exit % GRID_WIDTH) * ROOM_WIDTH + ROOM_WIDTH / 2 - 1}" y="${Math.floor(exit / GRID_WIDTH) * ROOM_HEIGHT + ROOM_HEIGHT / 2 - 1}" width="2" height="2" fill="#111" stroke="#fff" stroke-width=".3"/></svg>`;
 }
 
 export function topologySignature(level) {
