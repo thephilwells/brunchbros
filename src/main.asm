@@ -195,7 +195,10 @@ ENDC
 IF DEF(ICE_CUBE_PLAYTEST)
 INCLUDE "build/ice_cube_playtest.inc"
 ENDC
-DEF FOCUSED_PLAYTEST EQU DEF(ROOM_VARIANT_PLAYTEST) || DEF(EXIT_ANIMATION_PLAYTEST) || DEF(COMBAT_PLAYTEST) || DEF(PANCAKE_PLAYTEST) || DEF(FRIED_EGG_PLAYTEST) || DEF(TREASURE_EGG_PLAYTEST) || DEF(HEAVE_PLAYTEST) || DEF(MOB_IMPACT_PLAYTEST) || DEF(DISCO_FRY_PLAYTEST) || DEF(ICE_CUBE_PLAYTEST)
+IF DEF(PATIO_PLAYTEST)
+INCLUDE "build/patio_playtest.inc"
+ENDC
+DEF FOCUSED_PLAYTEST EQU DEF(ROOM_VARIANT_PLAYTEST) || DEF(EXIT_ANIMATION_PLAYTEST) || DEF(COMBAT_PLAYTEST) || DEF(PANCAKE_PLAYTEST) || DEF(FRIED_EGG_PLAYTEST) || DEF(TREASURE_EGG_PLAYTEST) || DEF(HEAVE_PLAYTEST) || DEF(MOB_IMPACT_PLAYTEST) || DEF(DISCO_FRY_PLAYTEST) || DEF(ICE_CUBE_PLAYTEST) || DEF(PATIO_PLAYTEST)
 DEF TITLE_BLANK_TILE EQU 17
 DEF TITLE_A_TILE EQU 116
 DEF TITLE_B_TILE EQU 117
@@ -694,6 +697,9 @@ LoadCurrentLevel:
 IF DEF(MOB_IMPACT_PLAYTEST)
 	call LoadMobImpactPlaytest
 ELSE
+IF DEF(PATIO_PLAYTEST)
+	call LoadPatioPlaytest
+ELSE
 IF DEF(ROOM_VARIANT_PLAYTEST)
 	call LoadRoomVariantPlaytest
 ELSE
@@ -713,6 +719,7 @@ ELSE
 	call LoadFriedEggPlaytest
 	ELSE
 	call GenerateLevelBanked
+	ENDC
 	ENDC
 	ENDC
 	ENDC
@@ -821,6 +828,9 @@ IF DEF(DISCO_FRY_PLAYTEST)
 ENDC
 IF DEF(ICE_CUBE_PLAYTEST)
 	call InitializePlaytestIceCube
+ENDC
+IF DEF(PATIO_PLAYTEST)
+	call InitializePatioPlaytest
 ENDC
 	call ReadActionButtons
 	ld [PrevButtons], a
@@ -9074,6 +9084,34 @@ LoadHeavePlaytest:
 	ret
 ENDC
 
+IF DEF(PATIO_PLAYTEST)
+LoadPatioPlaytest:
+	ld de, PatioPlaytestMap
+	ld hl, LevelMap
+	ld b, 5
+.outer
+	ld c, 0
+.inner
+	ld a, [de]
+	ld [hl+], a
+	inc de
+	dec c
+	jr nz, .inner
+	dec b
+	jr nz, .outer
+	ld a, LOW(PATIO_PLAYTEST_PLAYER_X)
+	ld [GeneratedPlayerX], a
+	ld a, HIGH(PATIO_PLAYTEST_PLAYER_X)
+	ld [GeneratedPlayerX + 1], a
+	ld a, PATIO_PLAYTEST_PLAYER_Y
+	ld [GeneratedPlayerY], a
+	ld a, PATIO_PLAYTEST_EXIT_X
+	ld [GeneratedExitX], a
+	ld a, PATIO_PLAYTEST_EXIT_Y
+	ld [GeneratedExitY], a
+	ret
+ENDC
+
 IF DEF(MOB_IMPACT_PLAYTEST)
 LoadMobImpactPlaytest:
 	ld de, MobImpactPlaytestMap
@@ -9257,6 +9295,37 @@ InitializePlaytestHeave:
 	call StoreTreasureEggRecord
 	ld a, 4
 	ld [TreasureEggCount], a
+	ret
+ENDC
+
+IF DEF(PATIO_PLAYTEST)
+InitializePatioPlaytest:
+	ld a, PATIO_PLAYTEST_EGG_Y
+	ld [TreasureEggY], a
+	ld a, LOW(PATIO_PLAYTEST_KEY_EGG_X)
+	ld [TreasureEggX], a
+	ld a, HIGH(PATIO_PLAYTEST_KEY_EGG_X)
+	ld [TreasureEggX + 1], a
+	ld a, TREASURE_EGG_STATE_UNCRACKED
+	ld [TreasureEggState], a
+	ld a, TREASURE_EGG_CONTENT_KEY
+	ld [TreasureEggContents], a
+	xor a
+	ld [TreasureEggTimer], a
+	ld [TreasureEggHitThisSwing], a
+	call StoreTreasureEggRecord
+	ld a, LOW(PATIO_PLAYTEST_HEART_EGG_X)
+	ld [TreasureEggX], a
+	ld a, HIGH(PATIO_PLAYTEST_HEART_EGG_X)
+	ld [TreasureEggX + 1], a
+	ld a, TREASURE_EGG_CONTENT_HEART
+	ld [TreasureEggContents], a
+	ld a, 1
+	call StoreTreasureEggRecord
+	ld a, 2
+	ld [TreasureEggCount], a
+	ld a, 4
+	ld [CurrentHealth], a
 	ret
 ENDC
 
@@ -11020,7 +11089,11 @@ INCLUDE "src/level_generation.asm"
 SECTION "Main Data", ROM0
 
 TileData:
+	IF DEF(PATIO_PLAYTEST)
+	INCBIN "build/patio.2bpp"
+	ELSE
 	INCBIN "build/dining_room.2bpp"
+	ENDC
 
 TitleNameTiles:
 	db TITLE_B_TILE, TITLE_R_TILE, TITLE_U_TILE, TITLE_N_TILE, TITLE_C_TILE, TITLE_H_TILE
@@ -11065,7 +11138,11 @@ OAMDMARoutineEnd:
 ASSERT OAMDMARoutineEnd - OAMDMARoutine == 10
 
 CollisionTypes:
+	IF DEF(PATIO_PLAYTEST)
+	INCBIN "build/patio_collision.bin"
+	ELSE
 	INCBIN "build/dining_room_collision.bin"
+	ENDC
 
 ChefFrames:
 	INCBIN "build/chef_idle0.2bpp"
@@ -11207,4 +11284,11 @@ IceCubePlaytestMap:
 	INCBIN "build/ice_cube_playtest.tilemap"
 IceCubePlaytestMapEnd:
 ASSERT IceCubePlaytestMapEnd - IceCubePlaytestMap == LEVEL_WIDTH_TILES * LEVEL_HEIGHT_TILES
+ENDC
+
+IF DEF(PATIO_PLAYTEST)
+PatioPlaytestMap:
+	INCBIN "build/patio_playtest.tilemap"
+PatioPlaytestMapEnd:
+ASSERT PatioPlaytestMapEnd - PatioPlaytestMap == LEVEL_WIDTH_TILES * LEVEL_HEIGHT_TILES
 ENDC
