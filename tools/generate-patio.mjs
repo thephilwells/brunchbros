@@ -34,6 +34,10 @@ function mirrorTile(source, destination) {
   }
 }
 
+function composite(base, tileWidth, x, y, shade) {
+  paint(base + Math.floor(y / 8) * tileWidth + Math.floor(x / 8), x % 8, y % 8, shade);
+}
+
 function readPng(path) {
   const png = readFileSync(path);
   const chunks = [];
@@ -241,6 +245,54 @@ for (let y = 0; y < 8; y++) {
 }
 for (let y = 3; y < 5; y++) paint(61, 4, y, 1);
 
+for (let id = 63; id <= 70; id++) fill(id, 0);
+for (let x = 1; x < 31; x++) composite(63, 4, x, 0, 3);
+for (let y = 1; y < 13; y++) for (let x = 1; x < 31; x++) composite(63, 4, x, y, Math.floor((x - 1) / 4) % 2 === 0 ? 1 : 2);
+for (let y = 0; y < 14; y++) {
+  composite(63, 4, 0, y, 3);
+  composite(63, 4, 31, y, 3);
+}
+for (let x = 0; x < 32; x++) composite(63, 4, x, 13, 3);
+for (let section = 0; section < 8; section++) {
+  const start = section * 4;
+  const shade = section % 2 === 0 ? 1 : 2;
+  for (let x = start; x < start + 4; x++) composite(63, 4, x, 14, shade);
+  for (let x = start + 1; x < start + 3; x++) composite(63, 4, x, 15, shade);
+}
+
+for (let id = 71; id <= 80; id++) fill(id, 0);
+const cordY = [];
+for (let x = 0; x < 40; x++) {
+  const distance = x - 19.5;
+  const sag = Math.max(0, 5 - Math.floor((distance * distance) / 80));
+  const y = 1 + sag;
+  cordY.push(y);
+  composite(71, 5, x, y, 2);
+}
+for (const x of [4, 12, 20, 28, 36]) {
+  const y = cordY[x];
+  composite(71, 5, x, y + 1, 3);
+  composite(71, 5, x, y + 2, 3);
+  for (let bulbX = x - 1; bulbX <= x + 1; bulbX++) for (let bulbY = y + 3; bulbY <= y + 5; bulbY++) composite(71, 5, bulbX, bulbY, 1);
+  composite(71, 5, x, y + 4, 0);
+}
+
+for (let id = 87; id <= 98; id++) fill(id, 0);
+for (const x of [1, 8, 15, 22]) for (let y = 0; y < 32; y++) composite(87, 3, x, y, 1);
+for (const y of [1, 8, 15, 22, 30]) for (let x = 0; x < 24; x++) composite(87, 3, x, y, 1);
+const vine = [[3, 30], [5, 26], [7, 22], [10, 19], [9, 15], [13, 12], [15, 8], [19, 5], [20, 2]];
+for (let point = 1; point < vine.length; point++) {
+  const [startX, startY] = vine[point - 1];
+  const [endX, endY] = vine[point];
+  const steps = Math.max(Math.abs(endX - startX), Math.abs(endY - startY));
+  for (let step = 0; step <= steps; step++) composite(87, 3, Math.round(startX + (endX - startX) * step / steps), Math.round(startY + (endY - startY) * step / steps), 2);
+}
+for (const [x, y] of [[4, 27], [7, 21], [10, 17], [13, 11], [18, 5]]) {
+  composite(87, 3, x, y, 2);
+  composite(87, 3, x + 1, y, 2);
+  composite(87, 3, x, y + 1, 2);
+}
+
 const dining = readPng('gfx/dining_room.png');
 for (const id of [...Array.from({ length: 6 }, (_, index) => 25 + index), ...Array.from({ length: 6 }, (_, index) => 81 + index), ...Array.from({ length: 12 }, (_, index) => 116 + index)]) copyTile(dining, id);
 const diningTsx = readFileSync('gfx/dining_room.tsx', 'utf8');
@@ -410,6 +462,20 @@ stamp(furnitureFixture, furnitureManifest.components[3].tiles, 23, 14);
 
 const fixturePixels = renderTilemap(fixture, fixtureWidth, fixtureHeight);
 const furniturePixels = renderTilemap(furnitureFixture, furnitureWidth, furnitureHeight);
+const cosmeticWidth = 40;
+const cosmeticHeight = 18;
+const cosmeticFixture = Array.from({ length: cosmeticHeight }, () => Array(cosmeticWidth).fill(17));
+for (const y of [0, 1, 16, 17]) for (let x = 0; x < cosmeticWidth; x++) {
+  const occupiedAbove = y === 1 || y === 17;
+  const occupiedBelow = y === 0 || y === 16;
+  const mask = (occupiedAbove ? 1 : 0) | (x < cosmeticWidth - 1 ? 2 : 0) | (occupiedBelow ? 4 : 0) | (x > 0 ? 8 : 0);
+  cosmeticFixture[y][x] = 1 + mask;
+}
+stamp(cosmeticFixture, backgroundManifest.components[1].tiles, 2, 2);
+stamp(cosmeticFixture, backgroundManifest.components[2].tiles, 10, 10);
+stamp(cosmeticFixture, backgroundManifest.components[0].tiles, 18, 11);
+for (let row = 0; row < 3; row++) for (let column = 0; column < 2; column++) cosmeticFixture[13 + row][19 + column] = 25 + row * 2 + column;
+const cosmeticPixels = renderTilemap(cosmeticFixture, cosmeticWidth, cosmeticHeight);
 
 writeFileSync('gfx/patio.png', encodePng(atlasWidth, atlasHeight, pixels));
 writeFileSync('gfx/patio.tsx', [
@@ -448,5 +514,19 @@ writeFileSync('gfx/patio_furniture_fixture.tmx', [
 ].join('\n'));
 writeFileSync('gfx/patio_furniture_fixture_review.png', encodePng(furnitureWidth * 8, furnitureHeight * 8, furniturePixels));
 writeFileSync('build/patio_furniture_fixture.tilemap', Buffer.from(furnitureFixture.flat()));
+writeFileSync('gfx/patio_cosmetic_fixture.tmx', [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  `<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="${cosmeticWidth}" height="${cosmeticHeight}" tilewidth="8" tileheight="8" infinite="0" backgroundcolor="#ffffff">`,
+  ' <tileset firstgid="1" source="patio.tsx"/>',
+  ` <layer id="1" name="Cosmetics" width="${cosmeticWidth}" height="${cosmeticHeight}">`,
+  '  <data encoding="csv">',
+  cosmeticFixture.map(row => row.map(id => id + 1).join(',')).join(',\n'),
+  '  </data>',
+  ' </layer>',
+  '</map>',
+  '',
+].join('\n'));
+writeFileSync('gfx/patio_cosmetic_fixture_review.png', encodePng(cosmeticWidth * 8, cosmeticHeight * 8, cosmeticPixels));
+writeFileSync('build/patio_cosmetic_fixture.tilemap', Buffer.from(cosmeticFixture.flat()));
 const collisionKinds = { empty: 0, solid: 1, one_way: 2 };
 writeFileSync('build/patio_collision.bin', Buffer.from(Array.from({ length: 128 }, (_, id) => collisionKinds[metadata.get(id)?.[1] ?? 'empty'])));

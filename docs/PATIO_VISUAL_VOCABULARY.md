@@ -57,3 +57,7 @@ the shared exit without changing its footprint or interaction.
 
 `data/patio-furniture.json` and `data/patio-background.json` own the exact
 component matrices. IDs must not move when the pixel art is implemented.
+
+The accepted cosmetic tiles are passable and reviewed together in
+`gfx/patio_cosmetic_fixture.tmx`. The awning is exit-anchored, string lights are
+ceiling-anchored, and trellises retain two tiles of floor clearance.

@@ -7,6 +7,8 @@
       "id": "patio_exit_awning",
       "width": 4,
       "height": 2,
+      "collision": "empty",
+      "exitAnchored": true,
       "tiles": [
         [63, 64, 65, 66],
         [67, 68, 69, 70]
@@ -26,6 +28,8 @@
       "id": "patio_string_lights",
       "width": 5,
       "height": 2,
+      "collision": "empty",
+      "ceilingAnchored": true,
       "repeatable": true,
       "tiles": [
         [71, 72, 73, 74, 75],
@@ -48,6 +52,8 @@
       "id": "patio_trellis_vine",
       "width": 3,
       "height": 4,
+      "collision": "empty",
+      "floorClearance": 2,
       "tiles": [
         [87, 88, 89],
         [90, 91, 92],
