@@ -143,31 +143,6 @@ export function addPatioFurniture(level) {
     const floorY = roomY + ROOM_HEIGHT - 1;
     const groups = [];
     for (const component of FURNITURE_MANIFEST.components) {
-      if (component.oneWayAnchored) {
-        const candidates = [];
-        for (let platformY = roomY + 1; platformY < roomY + ROOM_HEIGHT - 1; platformY++) {
-          const y = platformY - component.height + 1;
-          for (let x = roomX + 1; x + component.width < roomX + ROOM_WIDTH; x++) {
-            let valid = true;
-            let replacedTiles = 0;
-            for (let row = 0; row < component.height; row++) {
-              for (let column = 0; column < component.width; column++) {
-                const index = (y + row) * LEVEL_WIDTH + x + column;
-                const tile = level.structuralTiles[index];
-                if (level.placementReservationMask[index] || actorCells.has(index)) valid = false;
-                if (row === component.height - 1 && ONE_WAY_TILES.has(tile)) replacedTiles++;
-                else if (tile !== FURNITURE_MANIFEST.backgroundTile) valid = false;
-              }
-            }
-            if (!replacedTiles) valid = false;
-            if (ONE_WAY_TILES.has(level.structuralTiles[platformY * LEVEL_WIDTH + x - 1]) || ONE_WAY_TILES.has(level.structuralTiles[platformY * LEVEL_WIDTH + x + component.width])) valid = false;
-            if (valid) candidates.push({ x, y, floorY: platformY });
-          }
-        }
-        roomFurnitureCandidateCounts[room] += candidates.length;
-        if (candidates.length) groups.push({ component, candidates });
-        continue;
-      }
       const y = floorY - component.height;
       const candidates = [];
       for (let x = roomX; x + component.width <= roomX + ROOM_WIDTH; x++) {
@@ -179,7 +154,9 @@ export function addPatioFurniture(level) {
         for (let row = 0; row < component.height; row++) {
           for (let column = 0; column < component.width; column++) {
             const index = (y + row) * LEVEL_WIDTH + x + column;
-            if (tiles[index] !== FURNITURE_MANIFEST.backgroundTile || level.placementReservationMask[index] || actorCells.has(index)) valid = false;
+            const tile = tiles[index];
+            const replacesLedge = component.id === 'patio_bench' && row === component.height - 1 && ONE_WAY_TILES.has(tile);
+            if ((!replacesLedge && tile !== FURNITURE_MANIFEST.backgroundTile) || level.placementReservationMask[index] || actorCells.has(index)) valid = false;
           }
         }
         if (valid) candidates.push({ x, y, floorY });
@@ -318,14 +295,9 @@ export function validatePatioComposition(level) {
     if (furnitureRooms.has(placement.room)) errors.push(`room ${placement.room} contains multiple furniture groups`);
     furnitureRooms.add(placement.room);
     if (level.criticalRoute.includes(placement.room) || level.roomTraversalClasses[placement.room] === TRAVERSAL_LEDGE_CATCH) errors.push(`protected room ${placement.room} contains furniture`);
-    if (component.oneWayAnchored) {
-      const support = level.structuralTiles.slice(placement.floorY * LEVEL_WIDTH + placement.x, placement.floorY * LEVEL_WIDTH + placement.x + component.width);
-      if (!support.some(tile => ONE_WAY_TILES.has(tile))) errors.push(`${component.id} lacks one-way support`);
-    } else {
-      for (let column = 0; column < component.width; column++) {
-        const support = level.structuralTiles[placement.floorY * LEVEL_WIDTH + placement.x + column];
-        if (support < 1 || support > 16) errors.push(`${component.id} lacks floor support`);
-      }
+    for (let column = 0; column < component.width; column++) {
+      const support = level.structuralTiles[placement.floorY * LEVEL_WIDTH + placement.x + column];
+      if (support < 1 || support > 16) errors.push(`${component.id} lacks floor support`);
     }
     for (let row = 0; row < component.height; row++) {
       for (let column = 0; column < component.width; column++) {

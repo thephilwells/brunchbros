@@ -254,6 +254,7 @@ LevelProgressionIndex: db
 CurrentLevelKind: db
 CurrentBiome: db
 CurrentROMBank: db
+CurrentCollisionTypes: ds 128
 WeinerY: db
 WeinerX: dw
 WeinerAnimTimer: db
@@ -687,6 +688,7 @@ StartGame:
 
 LoadCurrentLevel:
 	call DisableLCD
+	call LoadLevelPresentation
 	call ClearWeinerRecords
 	call ClearBurgerRecords
 	call ClearPancakeRecords
@@ -10761,9 +10763,54 @@ CollisionAt:
 	call ReadLevelTile
 	ld e, a
 	ld d, 0
-	ld hl, CollisionTypes
+	ld hl, CurrentCollisionTypes
 	add hl, de
 	ld a, [hl]
+	ret
+
+LoadLevelPresentation:
+IF DEF(PATIO_PLAYTEST)
+	ld de, PatioTileData
+	ld bc, PatioCollisionTypes
+ELSE
+IF FOCUSED_PLAYTEST
+	ld de, DiningRoomTileData
+	ld bc, DiningRoomCollisionTypes
+ELSE
+	ld a, [CurrentBiome]
+	cp a, BIOME_PATIO
+	jr nz, .diningRoom
+	ld de, PatioTileData
+	ld bc, PatioCollisionTypes
+	jr .copy
+.diningRoom
+	ld de, DiningRoomTileData
+	ld bc, DiningRoomCollisionTypes
+ENDC
+ENDC
+.copy
+	push bc
+	ld hl, $9000
+	ld b, 8
+.tileOuter
+	ld c, 0
+.tileInner
+	ld a, [de]
+	ld [hl+], a
+	inc de
+	dec c
+	jr nz, .tileInner
+	dec b
+	jr nz, .tileOuter
+	pop de
+	ld hl, CurrentCollisionTypes
+	ld c, 128
+.collision
+	ld a, [de]
+	ld [hl+], a
+	inc de
+	dec c
+	jr nz, .collision
 	ret
 
 IsWall:
@@ -11089,11 +11136,10 @@ INCLUDE "src/level_generation.asm"
 SECTION "Main Data", ROM0
 
 TileData:
-	IF DEF(PATIO_PLAYTEST)
-	INCBIN "build/patio.2bpp"
-	ELSE
+DiningRoomTileData:
 	INCBIN "build/dining_room.2bpp"
-	ENDC
+PatioTileData:
+	INCBIN "build/patio.2bpp"
 
 TitleNameTiles:
 	db TITLE_B_TILE, TITLE_R_TILE, TITLE_U_TILE, TITLE_N_TILE, TITLE_C_TILE, TITLE_H_TILE
@@ -11137,12 +11183,10 @@ OAMDMARoutine:
 OAMDMARoutineEnd:
 ASSERT OAMDMARoutineEnd - OAMDMARoutine == 10
 
-CollisionTypes:
-	IF DEF(PATIO_PLAYTEST)
-	INCBIN "build/patio_collision.bin"
-	ELSE
+DiningRoomCollisionTypes:
 	INCBIN "build/dining_room_collision.bin"
-	ENDC
+PatioCollisionTypes:
+	INCBIN "build/patio_collision.bin"
 
 ChefFrames:
 	INCBIN "build/chef_idle0.2bpp"

@@ -57,7 +57,7 @@ const ENCOUNTER_BLOCKING_RESERVATIONS = RESERVATION_PORT | RESERVATION_WIDE_SEAM
 const ONE_WAY_TILES = new Set([50, 51, 52, 53, 57, 58, 63, 77, 78, 112, 113, 114]);
 
 function isOneWayTile(level, tile) {
-  return ONE_WAY_TILES.has(tile) || (level.oneWayTileIds ?? []).includes(tile);
+  return level.oneWayTileIds ? level.oneWayTileIds.includes(tile) : ONE_WAY_TILES.has(tile);
 }
 
 function mixSelection(seed, room, salt) {

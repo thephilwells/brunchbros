@@ -530,3 +530,34 @@ writeFileSync('gfx/patio_cosmetic_fixture_review.png', encodePng(cosmeticWidth *
 writeFileSync('build/patio_cosmetic_fixture.tilemap', Buffer.from(cosmeticFixture.flat()));
 const collisionKinds = { empty: 0, solid: 1, one_way: 2 };
 writeFileSync('build/patio_collision.bin', Buffer.from(Array.from({ length: 128 }, (_, id) => collisionKinds[metadata.get(id)?.[1] ?? 'empty'])));
+
+const furnitureSymbols = furnitureManifest.components.map((component, index) => {
+  const layouts = component.orientations ?? [{ id: 'default', tiles: component.tiles }];
+  return {
+    component,
+    base: `PatioFurnitureTiles${index}`,
+    alternate: layouts.length > 1 ? `PatioFurnitureTiles${index}Alternate` : '0',
+    layouts,
+  };
+});
+const backgroundSymbols = backgroundManifest.components.map((component, index) => ({ component, symbol: `PatioBackgroundTiles${index}` }));
+writeFileSync('build/patio_composition.inc', [
+  `PatioFurnitureWidths: db ${furnitureSymbols.map(({ component }) => component.width).join(', ')}`,
+  `PatioFurnitureHeights: db ${furnitureSymbols.map(({ component }) => component.height).join(', ')}`,
+  'PatioFurnitureTilePointers:',
+  ...furnitureSymbols.map(({ base }) => `\tdw ${base}`),
+  'PatioFurnitureAlternateTilePointers:',
+  ...furnitureSymbols.map(({ alternate }) => `\tdw ${alternate}`),
+  ...furnitureSymbols.flatMap(({ base, layouts }) => [
+    `${base}:`,
+    `\tdb ${layouts[0].tiles.flat().join(', ')}`,
+    ...(layouts.length > 1 ? [`${base}Alternate:`, `\tdb ${layouts[1].tiles.flat().join(', ')}`] : []),
+  ]),
+  `PatioBackgroundWidths: db ${backgroundSymbols.map(({ component }) => component.width).join(', ')}`,
+  `PatioBackgroundHeights: db ${backgroundSymbols.map(({ component }) => component.height).join(', ')}`,
+  'PatioBackgroundTilePointers:',
+  ...backgroundSymbols.map(({ symbol }) => `\tdw ${symbol}`),
+  ...backgroundSymbols.flatMap(({ component, symbol }) => [`${symbol}:`, `\tdb ${component.tiles.flat().join(', ')}`]),
+  'PatioCloudTiles: db 18, 19, 20',
+  '',
+].join('\n'));

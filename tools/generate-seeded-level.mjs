@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { generateLevel, levelToTmx } from './lib/level-generation.mjs';
 import { composeDiningRoom } from './lib/dining-room-composition.mjs';
+import { composePatio } from './lib/patio-composition.mjs';
 
 let seed = 0;
 let levelKind = 'patio_1';
@@ -16,9 +17,10 @@ if (!Number.isInteger(seed) || seed < 0 || seed > 0xffff) throw new Error('Seed 
 const biomeManifest = JSON.parse(readFileSync('data/biomes.json', 'utf8'));
 const levelKindIndex = biomeManifest.runSequence.indexOf(levelKind);
 if (levelKindIndex < 0) throw new Error(`Unknown level kind ${levelKind}`);
+const biome = biomeManifest.biomes.find(candidate => candidate.levelKinds.some(kind => kind.id === levelKind));
 
 const generatedLevel = generateLevel(seed);
-const level = composeDiningRoom(generatedLevel, levelKind);
+const level = biome.id === 'patio' ? composePatio(generatedLevel, levelKind) : composeDiningRoom(generatedLevel, levelKind);
 if (!level.validation.valid || !level.compositionValidation.valid) throw new Error([...level.validation.errors, ...level.compositionValidation.errors].join('\n'));
 const templateSet = JSON.parse(readFileSync('data/room-templates/dining-room.json', 'utf8'));
 if (templateSet.templates.some((template, index) => template.portMask !== index + 1)) throw new Error('Runtime room templates must remain ordered by port mask');
@@ -80,6 +82,6 @@ writeFileSync('build/seeded_level.inc', [
   `DEF GENERATED_PLAYER_Y EQU ${level.spawnPosition.y}`,
   '',
 ].join('\n'));
-writeFileSync('gfx/seeded_level.tmx', levelToTmx(level, 'dining_room.tsx'));
+writeFileSync('gfx/seeded_level.tmx', levelToTmx(level, `${biome.profiles.tiles}.tsx`));
 
 console.log(`Generated playable ${levelKind} seed ${seed}.`);

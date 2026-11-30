@@ -56,7 +56,6 @@
       "width": 5,
       "height": 2,
       "floorAnchored": true,
-      "oneWayAnchored": true,
       "oneWayRows": [1],
       "tiles": [
         [53, 54, 54, 54, 55],

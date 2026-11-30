@@ -2,15 +2,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { generateLevel } from './lib/level-generation.mjs';
 import { composeDiningRoom } from './lib/dining-room-composition.mjs';
+import { composePatio } from './lib/patio-composition.mjs';
 
 const generated = JSON.parse(readFileSync('build/seeded_level.json', 'utf8'));
-const expected = composeDiningRoom(generateLevel(generated.seed), generated.levelKind);
+const biomeManifest = JSON.parse(readFileSync('data/biomes.json', 'utf8'));
+const biome = biomeManifest.biomes.find(candidate => candidate.levelKinds.some(kind => kind.id === generated.levelKind));
+const expected = biome.id === 'patio' ? composePatio(generateLevel(generated.seed), generated.levelKind) : composeDiningRoom(generateLevel(generated.seed), generated.levelKind);
 const tilemap = readFileSync('build/seeded_level.tilemap');
 const runtimeParityTilemap = readFileSync('build/runtime_level_parity.tilemap');
 const runtimeTreasureParity = readFileSync('build/runtime_treasure_parity.bin');
 const runtimeTemplates = readFileSync('build/room_templates.bin');
 const templateSet = JSON.parse(readFileSync('data/room-templates/dining-room.json', 'utf8'));
-const biomeManifest = JSON.parse(readFileSync('data/biomes.json', 'utf8'));
 const include = readFileSync('build/seeded_level.inc', 'utf8');
 const tmx = readFileSync('gfx/seeded_level.tmx', 'utf8');
 
@@ -66,20 +68,22 @@ assert.match(tmx, /type="treasure_egg"/);
 assert.match(tmx, /name="contents" value="heart"/);
 
 const at = (x, y) => expected.tiles[y * 40 + x];
+const structuralAt = (x, y) => expected.structuralTiles[y * 40 + x];
+const isPassable = tile => !(tile >= 1 && tile <= 16) && !(expected.oneWayTileIds ?? []).includes(tile);
 const spawnFloorY = expected.spawnPosition.y / 8;
 const spawnCenterX = Math.floor(expected.spawnPosition.x / 8);
 for (let x = spawnCenterX - 1; x <= spawnCenterX + 1; x++) {
-  assert(at(x, spawnFloorY) >= 1 && at(x, spawnFloorY) <= 16);
-  for (let y = spawnFloorY - 6; y < spawnFloorY; y++) assert.equal(at(x, y), 17);
+  assert(structuralAt(x, spawnFloorY) >= 1 && structuralAt(x, spawnFloorY) <= 16);
+  for (let y = spawnFloorY - 6; y < spawnFloorY; y++) assert.equal(structuralAt(x, y), 17);
 }
 
 for (let row = 0; row < 3; row++) {
   for (let column = 0; column < 2; column++) assert.equal(at(expected.exitDoor.x + column, expected.exitDoor.y + row), 25 + row * 2 + column);
-  for (let column = 2; column < 4; column++) assert.equal(at(expected.exitDoor.x + column, expected.exitDoor.y + row), 17);
+  for (let column = 2; column < 4; column++) assert(isPassable(at(expected.exitDoor.x + column, expected.exitDoor.y + row)));
 }
 for (let x = expected.exitDoor.x; x < expected.exitDoor.x + 4; x++) {
-  assert(at(x, expected.exitDoor.y + 3) >= 1 && at(x, expected.exitDoor.y + 3) <= 16);
-  for (let y = expected.exitDoor.y - 3; y < expected.exitDoor.y; y++) assert.equal(at(x, y), 17);
+  assert(structuralAt(x, expected.exitDoor.y + 3) >= 1 && structuralAt(x, expected.exitDoor.y + 3) <= 16);
+  for (let y = expected.exitDoor.y - 3; y < expected.exitDoor.y; y++) assert.equal(structuralAt(x, y), 17);
 }
 
 console.log(`Playable seed ${expected.seed} tilemap, metadata, and TMX verified.`);

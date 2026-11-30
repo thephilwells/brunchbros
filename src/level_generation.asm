@@ -53,6 +53,10 @@ BackgroundModulo: db
 BackgroundSavedRandomState: dw
 BackgroundRoomPorts: db
 BackgroundRoomWidePorts: db
+BackgroundTestX: db
+BackgroundTestY: db
+LandscapePostCountdown: db
+LandscapeDivotCountdown: db
 FurnitureCandidateCounts: ds 4
 FurnitureEligibleCount: db
 FurnitureCandidateCount: db
@@ -141,11 +145,23 @@ ENDC
 	call PlaceExitDoor
 	call ClearWallpaperBlockedTiles
 	call ClearFurnitureOccupiedTiles
+	ld a, [CurrentBiome]
+	cp a, BIOME_PATIO
+	jr nz, .diningRoomPresentation
+	call RetilePatioOneWayPlatforms
+	call PlacePatioBackground
+	call PlaceDiningRoomFurniture
+	call PlaceLevelMobs
+	call PlaceDiningRoomTreasure
+	call PlacePatioLandscape
+	jr .presentationReady
+.diningRoomPresentation
 	call PlaceDiningRoomBackground
 	call PlaceDiningRoomFurniture
 	call PlaceDiningRoomWallpaper
 	call PlaceLevelMobs
 	call PlaceDiningRoomTreasure
+.presentationReady
 IF DEF(FURNITURE_PARITY_TEST) && !FOCUSED_PLAYTEST
 	call VerifyFurnitureParity
 	call VerifyMobParity
@@ -1537,6 +1553,642 @@ PlaceExitDoor:
 	jr nz, .rowLoop
 	ret
 
+RetilePatioOneWayPlatforms:
+	ld hl, LevelMap
+	ld b, LEVEL_HEIGHT_TILES
+.row
+	ld c, LEVEL_WIDTH_TILES
+.find
+	ld a, [hl]
+	cp a, 50
+	jr z, .run
+	inc hl
+	dec c
+	jr nz, .find
+	dec b
+	jr nz, .row
+	ret
+.run
+	push hl
+	push bc
+	ld d, 0
+.measure
+	ld a, [hl+]
+	cp a, 50
+	jr nz, .measured
+	inc d
+	dec c
+	jr nz, .measure
+.measured
+	pop bc
+	pop hl
+	ld a, d
+	cp a, 1
+	jr nz, .multi
+	ld [hl], 44
+	inc hl
+	jr .advance
+.multi
+	ld [hl], 43
+	inc hl
+	ld a, d
+	sub a, 2
+	ld e, a
+.middle
+	ld a, e
+	and a
+	jr z, .right
+	ld [hl], 44
+	inc hl
+	dec e
+	jr .middle
+.right
+	ld [hl], 45
+	inc hl
+.advance
+	ld a, d
+	ld e, a
+	ld a, c
+	sub a, e
+	ld c, a
+	jr nz, .find
+	dec b
+	jr nz, .row
+	ret
+
+PlacePatioBackground:
+	call PlacePatioExitAwning
+	xor a
+	ld [GenerationRoom], a
+.room
+	ld a, [GenerationRoom]
+	cp a, 16
+	ret z
+	ld [BackgroundAnchorRoom], a
+	ld b, a
+	ld a, [CriticalRouteLength]
+	dec a
+	ld e, a
+	ld d, 0
+	ld hl, CriticalRoute
+	add hl, de
+	ld a, [hl]
+	cp a, b
+	jp z, .next
+	ld a, 3
+	ld de, $97b3
+	call BackgroundSelectionModulo
+	and a
+	jp z, .next
+	xor a
+	ld [BackgroundEligibleCount], a
+	ld a, 1
+	ld [BackgroundComponent], a
+.countComponents
+	call LoadPatioBackgroundDimensions
+	call CountPatioBackgroundCandidates
+	push af
+	ld b, a
+	ld a, [BackgroundComponent]
+	dec a
+	ld e, a
+	ld d, 0
+	ld hl, BackgroundCandidateCounts
+	add hl, de
+	ld [hl], b
+	pop af
+	and a
+	jr z, .nextComponent
+	ld hl, BackgroundEligibleCount
+	inc [hl]
+.nextComponent
+	ld hl, BackgroundComponent
+	inc [hl]
+	ld a, [hl]
+	cp a, 3
+	jr c, .countComponents
+	ld a, [BackgroundEligibleCount]
+	and a
+	jr z, .next
+	ld de, $51d9
+	call BackgroundSelectionModulo
+	ld [GenerationTarget], a
+	ld a, 1
+	ld [BackgroundComponent], a
+.findComponent
+	ld a, [BackgroundComponent]
+	dec a
+	ld e, a
+	ld d, 0
+	ld hl, BackgroundCandidateCounts
+	add hl, de
+	ld a, [hl]
+	and a
+	jr z, .skipComponent
+	ld a, [GenerationTarget]
+	and a
+	jr z, .componentReady
+	dec a
+	ld [GenerationTarget], a
+.skipComponent
+	ld hl, BackgroundComponent
+	inc [hl]
+	jr .findComponent
+.componentReady
+	ld a, [BackgroundComponent]
+	dec a
+	ld e, a
+	ld d, 0
+	ld hl, BackgroundCandidateCounts
+	add hl, de
+	ld a, [hl]
+	ld de, $6e27
+	call BackgroundSelectionModulo
+	ld [GenerationTarget], a
+	call LoadPatioBackgroundDimensions
+	ld a, 1
+	ld [BackgroundLocalX], a
+.findPosition
+	call IsPatioBackgroundCandidate
+	jr nc, .advancePosition
+	ld a, [GenerationTarget]
+	and a
+	jr z, .place
+	dec a
+	ld [GenerationTarget], a
+.advancePosition
+	ld hl, BackgroundLocalX
+	inc [hl]
+	jr .findPosition
+.place
+	call PlacePatioBackgroundComponent
+.next
+	ld hl, GenerationRoom
+	inc [hl]
+	jp .room
+
+PlacePatioExitAwning:
+	ld a, [GeneratedExitX]
+	dec a
+	ld b, a
+	ld a, [GeneratedExitY]
+	sub a, 2
+	ld c, a
+	call GetMapTilePointer
+	push hl
+	ld a, 4
+	ld [WallpaperWidth], a
+	ld a, 2
+	ld [WallpaperHeight], a
+	call MarkWallpaperFootprint
+	pop hl
+	ld de, PatioBackgroundTiles0
+	ld b, 2
+.row
+	ld c, 4
+.cell
+	ld a, [de]
+	ld [hl+], a
+	inc de
+	dec c
+	jr nz, .cell
+	ld a, l
+	add a, 36
+	ld l, a
+	jr nc, .rowReady
+	inc h
+.rowReady
+	dec b
+	jr nz, .row
+	ret
+
+LoadPatioBackgroundDimensions:
+	ld a, [BackgroundComponent]
+	ld e, a
+	ld d, 0
+	ld hl, PatioBackgroundWidths
+	add hl, de
+	ld a, [hl]
+	ld [BackgroundWidth], a
+	ld hl, PatioBackgroundHeights
+	add hl, de
+	ld a, [hl]
+	ld [BackgroundHeight], a
+	ld a, 1
+	ld [BackgroundTopY], a
+	ret
+
+CountPatioBackgroundCandidates:
+	xor a
+	ld [BackgroundCandidateCount], a
+	ld a, 1
+	ld [BackgroundLocalX], a
+.loop
+	call IsPatioBackgroundCandidate
+	jr nc, .next
+	ld hl, BackgroundCandidateCount
+	inc [hl]
+.next
+	ld a, [BackgroundWidth]
+	ld b, a
+	ld a, 9
+	sub a, b
+	ld b, a
+	ld a, [BackgroundLocalX]
+	cp a, b
+	jr z, .done
+	inc a
+	ld [BackgroundLocalX], a
+	jr .loop
+.done
+	ld a, [BackgroundCandidateCount]
+	ret
+
+IsPatioBackgroundCandidate:
+	ld a, [GenerationRoom]
+	ld [BackgroundPlacementRoom], a
+	call IsPatioBackgroundFootprintReserved
+	jr c, .invalid
+	call GetBackgroundTopPointer
+	ld a, 40
+	ld e, a
+	ld a, [BackgroundWidth]
+	ld c, a
+	ld a, e
+	sub a, c
+	ld e, a
+	ld d, 0
+	ld a, [BackgroundHeight]
+	ld b, a
+.row
+	ld a, [BackgroundWidth]
+	ld c, a
+.cell
+	ld a, [hl+]
+	cp a, 17
+	jr nz, .invalid
+	dec c
+	jr nz, .cell
+	add hl, de
+	dec b
+	jr nz, .row
+	scf
+	ret
+.invalid
+	and a
+	ret
+
+IsPatioBackgroundFootprintReserved:
+	xor a
+	ld [BackgroundTestY], a
+.row
+	xor a
+	ld [BackgroundTestX], a
+.cell
+	call IsPatioBackgroundCellReserved
+	ret c
+	ld hl, BackgroundTestX
+	inc [hl]
+	ld a, [BackgroundWidth]
+	cp a, [hl]
+	jr nz, .cell
+	ld hl, BackgroundTestY
+	inc [hl]
+	ld a, [BackgroundHeight]
+	cp a, [hl]
+	jr nz, .row
+	and a
+	ret
+
+IsPatioBackgroundCellReserved:
+	ld a, [GenerationRoom]
+	ld e, a
+	ld d, 0
+	ld hl, RoomTraversalClasses
+	add hl, de
+	ld a, [hl]
+	and a
+	jp nz, .reserved
+	ld a, [BackgroundLocalX]
+	ld b, a
+	ld a, [BackgroundTestX]
+	add a, b
+	ld b, a
+	ld a, [BackgroundTopY]
+	ld c, a
+	ld a, [BackgroundTestY]
+	add a, c
+	ld c, a
+	ld a, [CriticalRoute]
+	ld d, a
+	ld a, [GenerationRoom]
+	cp a, d
+	jr nz, .exit
+	ld a, b
+	cp a, 5
+	jp c, .reserved
+.exit
+	ld a, [CriticalRouteLength]
+	dec a
+	ld e, a
+	ld d, 0
+	ld hl, CriticalRoute
+	add hl, de
+	ld a, [GenerationRoom]
+	cp a, [hl]
+	jr nz, .ports
+	ld a, b
+	cp a, 6
+	jr c, .reserved
+.ports
+	ld a, [GenerationRoom]
+	ld e, a
+	ld d, 0
+	ld hl, RoomPorts
+	add hl, de
+	ld a, [hl]
+	ld [BackgroundRoomPorts], a
+	ld a, [GenerationRoom]
+	ld e, a
+	ld d, 0
+	ld hl, RoomWidePorts
+	add hl, de
+	ld a, [hl]
+	ld [BackgroundRoomWidePorts], a
+	ld e, a
+	ld a, [BackgroundRoomPorts]
+	ld d, a
+	bit 0, d
+	jr z, .east
+	bit 0, e
+	jr nz, .westWide
+	ld a, c
+	cp a, 3
+	jr c, .east
+.westWide
+	ld a, b
+	cp a, 3
+	jr c, .reserved
+.east
+	bit 1, d
+	jr z, .north
+	bit 1, e
+	jr nz, .eastWide
+	ld a, c
+	cp a, 3
+	jr c, .north
+.eastWide
+	ld a, b
+	cp a, 7
+	jr nc, .reserved
+.north
+	bit 2, d
+	jr z, .south
+	ld a, c
+	cp a, 4
+	jr nc, .south
+	bit 2, e
+	jr nz, .reserved
+	ld a, b
+	cp a, 3
+	jr c, .south
+	cp a, 8
+	jr c, .reserved
+.south
+	bit 3, d
+	jr z, .clear
+	ld a, c
+	cp a, 4
+	jr c, .clear
+	bit 3, e
+	jr nz, .reserved
+	ld a, b
+	cp a, 3
+	jr c, .clear
+	cp a, 8
+	jr c, .reserved
+.clear
+	and a
+	ret
+.reserved
+	scf
+	ret
+
+PlacePatioBackgroundComponent:
+	call MarkBackgroundWallpaperFootprint
+	call GetBackgroundTopPointer
+	push hl
+	ld hl, PatioBackgroundTilePointers
+	ld a, [BackgroundComponent]
+	add a, a
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	pop hl
+	ld a, 40
+	ld c, a
+	ld a, [BackgroundWidth]
+	ld b, a
+	ld a, c
+	sub a, b
+	ld c, a
+	ld a, [BackgroundHeight]
+	ld b, a
+.row
+	push bc
+	ld a, [BackgroundWidth]
+	ld c, a
+.cell
+	ld a, [de]
+	ld [hl+], a
+	inc de
+	dec c
+	jr nz, .cell
+	pop bc
+	ld a, l
+	add a, c
+	ld l, a
+	jr nc, .rowReady
+	inc h
+.rowReady
+	dec b
+	jr nz, .row
+	ret
+
+PlacePatioLandscape:
+	xor a
+	ld [GenerationRoom], a
+.cloudRoom
+	ld a, [GenerationRoom]
+	cp a, 12
+	jp z, .horizon
+	ld [BackgroundAnchorRoom], a
+	ld a, 3
+	ld de, $5317
+	call BackgroundSelectionModulo
+	and a
+	jr nz, .nextCloudRoom
+	ld a, 2
+	ld de, $605a
+	call BackgroundSelectionModulo
+	add a, 2
+	ld [BackgroundTopY], a
+	ld a, 3
+	ld [BackgroundWidth], a
+	ld a, 1
+	ld [BackgroundHeight], a
+	xor a
+	ld [BackgroundCandidateCount], a
+	ld a, 1
+	ld [BackgroundLocalX], a
+.countClouds
+	call IsPatioCloudCandidate
+	jr nc, .nextCloudCandidate
+	ld hl, BackgroundCandidateCount
+	inc [hl]
+.nextCloudCandidate
+	ld hl, BackgroundLocalX
+	inc [hl]
+	ld a, [hl]
+	cp a, 7
+	jr c, .countClouds
+	ld a, [BackgroundCandidateCount]
+	and a
+	jr z, .nextCloudRoom
+	ld de, $dfb6
+	call BackgroundSelectionModulo
+	ld [GenerationTarget], a
+	ld a, 1
+	ld [BackgroundLocalX], a
+.findCloud
+	call IsPatioCloudCandidate
+	jr nc, .advanceCloud
+	ld a, [GenerationTarget]
+	and a
+	jr z, .placeCloud
+	dec a
+	ld [GenerationTarget], a
+.advanceCloud
+	ld hl, BackgroundLocalX
+	inc [hl]
+	jr .findCloud
+.placeCloud
+	ld a, [GenerationRoom]
+	ld [BackgroundPlacementRoom], a
+	call GetBackgroundTopPointer
+	ld de, PatioCloudTiles
+	ld b, 3
+.cloudCell
+	ld a, [de]
+	ld [hl+], a
+	inc de
+	dec b
+	jr nz, .cloudCell
+.nextCloudRoom
+	ld hl, GenerationRoom
+	inc [hl]
+	jp .cloudRoom
+.horizon
+	ld hl, LevelMap + 29 * LEVEL_WIDTH_TILES
+	xor a
+	ld [LandscapePostCountdown], a
+	ld a, 5
+	ld [LandscapeDivotCountdown], a
+	ld b, LEVEL_WIDTH_TILES
+.horizonColumn
+	ld a, [hl]
+	cp a, 17
+	jr nz, .fill
+	push hl
+	push bc
+	call IsWallpaperCellBlocked
+	pop bc
+	pop hl
+	jr nc, .fill
+	ld a, [LandscapeDivotCountdown]
+	and a
+	jr z, .divot
+	ld a, [LandscapePostCountdown]
+	and a
+	ld a, 36
+	jr nz, .writeTop
+	ld a, 40
+	jr .writeTop
+.divot
+	ld a, 42
+.writeTop
+	ld [hl], a
+.fill
+	push hl
+	ld de, LEVEL_WIDTH_TILES
+	add hl, de
+	ld a, [hl]
+	cp a, 17
+	jr nz, .fillReady
+	push hl
+	push bc
+	call IsWallpaperCellBlocked
+	pop bc
+	pop hl
+	jr nc, .fillReady
+	ld a, [LandscapePostCountdown]
+	and a
+	ld a, 37
+	jr nz, .writeFill
+	ld a, 41
+.writeFill
+	ld [hl], a
+.fillReady
+	pop hl
+	inc hl
+	ld a, [LandscapePostCountdown]
+	and a
+	jr nz, .decrementPost
+	ld a, 9
+	jr .storePost
+.decrementPost
+	dec a
+.storePost
+	ld [LandscapePostCountdown], a
+	ld a, [LandscapeDivotCountdown]
+	and a
+	jr nz, .decrementDivot
+	ld a, 10
+	jr .storeDivot
+.decrementDivot
+	dec a
+.storeDivot
+	ld [LandscapeDivotCountdown], a
+	dec b
+	jr nz, .horizonColumn
+	ret
+
+IsPatioCloudCandidate:
+	ld a, [GenerationRoom]
+	ld [BackgroundPlacementRoom], a
+	call GetBackgroundTopPointer
+	ld b, 3
+.cell
+	push hl
+	push bc
+	call IsWallpaperCellBlocked
+	pop bc
+	pop hl
+	jr nc, .invalid
+	ld a, [hl+]
+	cp a, 17
+	jr nz, .invalid
+	dec b
+	jr nz, .cell
+	scf
+	ret
+.invalid
+	and a
+	ret
+
 PlaceDiningRoomBackground:
 	xor a
 	ld [GenerationRoom], a
@@ -2140,7 +2792,15 @@ PlaceDiningRoomFurniture:
 .advancePosition
 	ld hl, FurnitureLocalX
 	inc [hl]
-	jr .findPosition
+	ld a, [FurnitureWidth]
+	ld b, a
+	ld a, 11
+	sub a, b
+	ld b, a
+	ld a, [FurnitureLocalX]
+	cp a, b
+	jr c, .findPosition
+	jr .nextRoom
 .place
 	call PlaceFurnitureComponent
 .nextRoom
@@ -2176,11 +2836,25 @@ LoadFurnitureDimensions:
 	ld a, [FurnitureComponent]
 	ld e, a
 	ld d, 0
+	ld a, [CurrentBiome]
+	cp a, BIOME_PATIO
+	jr nz, .diningRoom
+	ld hl, PatioFurnitureWidths
+	jr .width
+.diningRoom
 	ld hl, DiningFurnitureWidths
+.width
 	add hl, de
 	ld a, [hl]
 	ld [FurnitureWidth], a
+	ld a, [CurrentBiome]
+	cp a, BIOME_PATIO
+	jr nz, .diningRoomHeight
+	ld hl, PatioFurnitureHeights
+	jr .height
+.diningRoomHeight
 	ld hl, DiningFurnitureHeights
+.height
 	add hl, de
 	ld a, [hl]
 	ld [FurnitureHeight], a
@@ -2216,8 +2890,19 @@ CountFurnitureCandidates:
 	ret
 
 IsFurnitureCandidate:
+	ld a, [CurrentBiome]
+	cp a, BIOME_PATIO
+	jr nz, .ordinary
+	call IsPatioFurnitureFootprintReserved
+	jr c, .invalid
+	ld a, [FurnitureComponent]
+	cp a, 2
+	jp z, IsPatioBenchFloorCandidate
+	jr .terrain
+.ordinary
 	call IsFurnitureFootprintReserved
 	jr c, .invalid
+.terrain
 	call GetFurnitureTopPointer
 	ld a, 40
 	ld e, a
@@ -2264,6 +2949,76 @@ IsFurnitureCandidate:
 .invalid
 	and a
 	ret
+
+IsPatioBenchFloorCandidate:
+	call GetFurnitureTopPointer
+	ld b, 5
+.top
+	ld a, [hl+]
+	cp a, 17
+	jr nz, .invalid
+	dec b
+	jr nz, .top
+	ld de, 35
+	add hl, de
+	ld b, 5
+.bottom
+	ld a, [hl+]
+	cp a, 17
+	jr z, .bottomReady
+	cp a, 43
+	jr c, .invalid
+	cp a, 46
+	jr nc, .invalid
+.bottomReady
+	dec b
+	jr nz, .bottom
+	call GetFurnitureTopPointer
+	ld de, 80
+	add hl, de
+	ld b, 5
+.support
+	ld a, [hl+]
+	cp a, 1
+	jr c, .invalid
+	cp a, 17
+	jr nc, .invalid
+	dec b
+	jr nz, .support
+	scf
+	ret
+.invalid
+	and a
+	ret
+
+IsPatioStructuralBackgroundTile:
+	cp a, 17
+	jr z, .valid
+	cp a, 71
+	jr c, .invalid
+	cp a, 81
+	jr c, .valid
+	cp a, 87
+	jr c, .invalid
+	cp a, 99
+	jr c, .valid
+.invalid
+	and a
+	ret
+.valid
+	scf
+	ret
+
+IsPatioFurnitureFootprintReserved:
+	ld a, [FurnitureLocalX]
+	ld [BackgroundLocalX], a
+	ld a, [FurnitureTopY]
+	ld [BackgroundTopY], a
+	ld a, [FurnitureWidth]
+	ld [BackgroundWidth], a
+	ld a, [FurnitureHeight]
+	ld [BackgroundHeight], a
+	jp IsPatioBackgroundFootprintReserved
 
 IsFurnitureFootprintReserved:
 	ld a, [GenerationRoom]
@@ -2341,9 +3096,21 @@ PlaceFurnitureComponent:
 	jr nz, .baseTiles
 	call IsChairBackLeft
 	jr nc, .baseTiles
+	ld a, [CurrentBiome]
+	cp a, BIOME_PATIO
+	jr nz, .diningRoomAlternate
+	ld hl, PatioFurnitureAlternateTilePointers
+	jr .tilePointer
+.diningRoomAlternate
 	ld hl, DiningFurnitureAlternateTilePointers
 	jr .tilePointer
 .baseTiles
+	ld a, [CurrentBiome]
+	cp a, BIOME_PATIO
+	jr nz, .diningRoomTiles
+	ld hl, PatioFurnitureTilePointers
+	jr .tilePointer
+.diningRoomTiles
 	ld hl, DiningFurnitureTilePointers
 .tilePointer
 	ld a, [FurnitureComponent]
@@ -2482,10 +3249,28 @@ IsChairBackLeft:
 	ret
 
 FurnitureGroupRandomModulo:
+	push af
+	ld a, [CurrentBiome]
+	cp a, BIOME_PATIO
+	jr nz, .diningRoom
+	pop af
+	ld de, $c16f
+	jr FurnitureSelectionModulo
+.diningRoom
+	pop af
 	ld de, $41c6
 	jr FurnitureSelectionModulo
 
 FurniturePositionRandomModulo:
+	push af
+	ld a, [CurrentBiome]
+	cp a, BIOME_PATIO
+	jr nz, .diningRoom
+	pop af
+	ld de, $4ab7
+	jr FurnitureSelectionModulo
+.diningRoom
+	pop af
 	ld de, $7f4a
 
 FurnitureSelectionModulo:
@@ -3350,7 +4135,7 @@ IsMobCandidate:
 	ld a, [hl]
 	ld e, a
 	ld d, 0
-	ld hl, CollisionTypes
+	ld hl, CurrentCollisionTypes
 	add hl, de
 	ld a, [hl]
 	pop hl
@@ -3415,7 +4200,7 @@ IsMobCandidate:
 	ld a, [hl+]
 	ld e, a
 	ld d, 0
-	ld hl, CollisionTypes
+	ld hl, CurrentCollisionTypes
 	add hl, de
 	ld a, [hl]
 	pop hl
@@ -3528,7 +4313,7 @@ IsTwoMobSupport:
 	ld a, [hl+]
 	ld e, a
 	ld d, 0
-	ld hl, CollisionTypes
+	ld hl, CurrentCollisionTypes
 	add hl, de
 	ld a, [hl]
 	pop hl
@@ -3592,7 +4377,7 @@ IsEmptyMobTerrainCell:
 	ld a, [hl]
 	ld e, a
 	ld d, 0
-	ld hl, CollisionTypes
+	ld hl, CurrentCollisionTypes
 	add hl, de
 	ld a, [hl]
 	pop hl
@@ -4093,12 +4878,6 @@ PlaceDiningRoomTreasure:
 	ld [MobSelectedCount], a
 	ld a, 2
 	ld [MobType], a
-.select
-	ld a, [MobSelectedCount]
-	ld b, a
-	ld a, [MobTargetCount]
-	cp a, b
-	jp z, .assignKey
 	xor a
 	ld [GenerationRoom], a
 .countRooms
@@ -4121,6 +4900,12 @@ PlaceDiningRoomTreasure:
 	ld [GenerationRoom], a
 	cp a, 16
 	jr c, .countRooms
+.select
+	ld a, [MobSelectedCount]
+	ld b, a
+	ld a, [MobTargetCount]
+	cp a, b
+	jp z, .assignKey
 	call FindBestTreasureRoom
 	ld a, [MobBestFound]
 	and a
@@ -4157,6 +4942,14 @@ PlaceDiningRoomTreasure:
 	ld hl, TreasureRoomUsed
 	add hl, de
 	ld [hl], 1
+	call CountTreasureCandidates
+	ld b, a
+	ld a, [GenerationRoom]
+	ld e, a
+	ld d, 0
+	ld hl, MobCandidateCounts
+	add hl, de
+	ld [hl], b
 	ld hl, MobSelectedCount
 	inc [hl]
 	jp .select
@@ -4195,6 +4988,8 @@ PlaceDiningRoomTreasure:
 	jr .findHeart
 .promoteHeart
 	ld a, [TreasureEggCount]
+	cp a, 2
+	ret c
 	dec a
 	ld de, DINING_TREASURE_PROMOTION_SALT
 	xor a
@@ -4398,7 +5193,7 @@ IsTreasureCandidate:
 	ld a, [hl]
 	ld e, a
 	ld d, 0
-	ld hl, CollisionTypes
+	ld hl, CurrentCollisionTypes
 	add hl, de
 	ld a, [hl]
 	pop hl
@@ -4429,7 +5224,7 @@ IsTreasureCandidate:
 	ld a, [hl+]
 	ld e, a
 	ld d, 0
-	ld hl, CollisionTypes
+	ld hl, CurrentCollisionTypes
 	add hl, de
 	ld a, [hl]
 	pop hl
@@ -4864,6 +5659,7 @@ INCLUDE "build/dining_room_furniture.inc"
 INCLUDE "build/dining_room_wallpaper.inc"
 INCLUDE "build/dining_room_mobs.inc"
 INCLUDE "build/dining_room_treasure.inc"
+INCLUDE "build/patio_composition.inc"
 
 IF DEF(FURNITURE_PARITY_TEST) && !FOCUSED_PLAYTEST
 FurnitureParityMap:

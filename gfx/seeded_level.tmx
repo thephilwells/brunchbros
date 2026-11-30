@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="40" height="32" tilewidth="8" tileheight="8" infinite="0" backgroundcolor="#ffffff">
  <properties><property name="seed" value="0"/><property name="route_length" type="int" value="10"/></properties>
- <tileset firstgid="1" source="dining_room.tsx"/>
+ <tileset firstgid="1" source="patio.tsx"/>
  <layer id="1" name="Seeded Terrain" width="40" height="32">
   <data encoding="csv">
 8,12,12,12,12,12,12,12,12,16,16,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,16,16,12,12,12,12,12,12,12,12,14,
-7,18,18,18,18,18,81,18,18,9,15,18,18,18,18,18,81,18,18,18,18,18,18,18,18,18,18,18,81,9,15,18,18,18,18,18,81,18,18,7,
+7,18,18,18,72,73,74,75,76,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,72,73,74,75,76,9,15,18,18,18,18,18,18,18,18,7,
+7,19,20,21,77,78,79,80,81,9,15,18,18,18,18,19,20,21,18,18,18,19,20,21,77,78,79,80,81,9,15,19,20,21,18,18,18,18,18,7,
 7,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,7,
-7,45,46,18,18,18,18,18,18,9,15,45,46,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,7,
-7,47,48,18,18,51,51,51,18,9,15,47,48,18,18,51,51,51,18,18,18,18,18,18,18,51,51,51,18,5,11,18,18,18,18,51,51,51,18,7,
-7,77,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,7,
-7,78,79,18,18,51,51,51,18,9,15,18,18,18,18,51,51,51,18,18,18,18,18,18,18,51,51,51,18,18,18,18,18,18,18,51,51,51,18,7,
+7,18,18,18,18,44,45,46,18,9,15,18,18,18,18,44,45,46,18,18,18,18,18,18,18,44,45,46,18,5,11,18,18,18,18,44,45,46,18,7,
+7,51,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,7,
+7,52,53,18,18,44,45,46,18,9,15,18,18,18,18,44,45,46,18,18,18,18,18,18,18,44,45,46,18,18,18,18,18,18,18,44,45,46,18,7,
 9,16,16,14,18,18,18,8,16,17,17,16,16,14,18,18,18,8,16,16,16,16,16,14,18,18,18,8,16,16,16,16,16,16,16,16,16,16,16,15,
 9,13,13,11,18,18,18,5,13,13,13,13,13,11,18,18,18,5,13,17,17,13,13,11,18,18,18,5,13,17,17,13,13,13,13,13,13,13,13,15,
-7,18,81,18,51,51,51,18,18,18,18,18,18,18,51,51,51,18,18,9,15,18,81,18,51,51,51,18,18,9,15,18,81,18,18,18,18,18,18,7,
-7,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,7,
-7,41,42,18,18,18,18,18,18,18,18,18,18,18,18,18,4,12,12,17,15,41,42,18,18,18,18,18,18,9,15,41,42,18,18,18,18,18,18,7,
-7,43,44,18,18,51,51,51,18,18,18,18,18,18,18,18,18,18,18,9,15,43,44,18,18,51,51,51,18,9,15,43,44,18,18,51,51,51,18,7,
-7,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,113,114,114,115,18,18,18,18,9,15,77,18,18,18,18,18,18,18,7,
-7,18,18,18,18,51,51,51,18,18,18,18,18,18,18,18,18,18,18,9,15,116,116,116,116,51,51,51,18,9,15,78,79,18,18,51,51,51,18,7,
+7,18,18,18,44,45,46,18,18,18,18,18,18,18,44,45,46,18,18,9,15,18,18,18,44,45,46,18,18,9,15,72,73,74,75,76,18,18,18,7,
+7,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,9,15,77,78,79,80,81,18,18,18,7,
+7,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,4,12,12,17,15,18,19,20,21,18,18,18,18,9,15,18,18,18,18,18,18,18,18,7,
+7,18,18,18,18,44,45,46,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,44,45,46,18,9,15,18,18,18,18,44,45,46,18,7,
+7,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,58,59,59,60,18,18,18,18,9,15,51,18,18,18,18,18,18,18,7,
+7,18,18,18,18,44,45,46,18,18,18,18,18,18,18,18,18,18,18,9,15,61,62,62,63,44,45,46,18,9,15,52,53,18,18,44,45,46,18,7,
 9,16,16,14,18,18,18,8,16,16,16,16,16,16,16,16,16,16,16,17,17,16,16,16,16,16,16,16,16,17,17,16,16,14,18,18,18,8,16,15,
 9,13,13,11,18,18,18,5,13,13,13,13,13,13,13,13,13,13,13,17,17,13,13,13,13,13,13,13,13,13,13,13,13,11,18,18,18,5,13,15,
-7,18,81,18,51,51,51,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,81,18,18,18,18,18,18,18,18,18,18,18,51,51,51,18,81,7,
+7,18,18,18,44,45,46,18,18,18,18,18,18,72,73,74,75,76,18,9,15,72,73,74,75,76,18,18,18,18,18,18,18,18,44,45,46,18,18,7,
+7,18,18,18,18,18,18,18,18,18,18,18,18,77,78,79,80,81,18,9,15,77,78,79,80,81,18,18,18,18,18,18,18,18,18,18,18,18,18,7,
 7,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,7,
-7,18,18,18,18,18,18,18,18,18,18,18,18,18,18,41,42,18,18,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,7,
-7,18,81,18,18,51,51,51,18,18,18,18,18,18,18,43,44,18,18,5,11,18,18,18,18,51,51,51,18,18,18,18,18,18,18,51,51,51,18,7,
-7,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,57,18,18,18,18,7,
-7,18,18,18,18,51,51,51,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,51,51,51,18,18,18,18,18,58,59,51,51,51,18,7,
+7,18,18,18,18,44,45,46,18,18,18,18,18,18,18,18,18,18,18,5,11,18,18,18,18,44,45,46,18,18,18,18,18,18,18,44,45,46,18,7,
+7,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,54,55,55,55,56,18,7,
+7,18,18,18,18,44,45,46,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,44,45,46,18,18,18,18,18,57,57,57,57,57,18,7,
 9,16,16,14,18,18,18,8,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,14,18,18,18,8,16,16,16,16,16,16,16,16,16,16,16,15,
 9,13,13,11,18,18,18,5,13,17,17,13,13,13,13,13,13,13,13,13,13,13,13,11,18,18,18,5,13,17,17,13,13,13,13,13,13,13,13,15,
-7,18,81,18,51,51,51,18,18,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,51,51,51,18,81,9,15,18,18,18,18,18,81,18,18,7,
-7,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,7,
-7,45,46,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,45,46,18,18,18,18,7,
-7,47,48,18,18,51,51,51,18,9,15,26,27,18,18,51,51,51,18,18,18,18,18,18,81,51,51,51,18,5,11,18,18,47,48,51,51,51,18,7,
-7,77,18,18,18,18,18,18,18,9,15,28,29,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,57,18,18,18,18,7,
-7,78,79,18,18,51,51,51,18,9,15,30,31,18,18,51,51,51,18,18,18,18,18,18,18,51,51,51,18,18,18,18,18,58,59,51,51,51,18,7,
+7,18,18,18,44,45,46,18,18,9,15,18,18,18,18,18,18,18,18,18,18,18,18,18,44,45,46,18,18,9,15,18,18,18,18,18,18,18,18,7,
+7,18,18,18,18,18,18,18,18,9,64,65,66,67,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,7,
+7,18,18,18,18,18,18,18,18,9,68,69,70,71,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,7,
+7,18,18,18,18,44,45,46,18,9,15,26,27,18,18,44,45,46,18,18,18,18,18,18,18,44,45,46,18,5,11,18,18,18,18,44,45,46,18,7,
+7,37,54,55,55,55,56,37,37,9,15,28,29,37,37,37,43,37,37,37,41,37,37,37,37,37,37,43,37,37,41,37,37,18,48,37,37,37,43,7,
+7,38,57,57,57,57,57,46,38,9,15,30,31,38,38,44,45,46,38,38,42,38,38,38,38,44,45,46,38,38,42,38,38,49,50,44,45,46,38,7,
 5,12,12,12,12,12,12,12,12,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11
   </data>
  </layer>
@@ -105,47 +105,28 @@
   <object id="62" name="exit-13" type="placement_reservation" x="80" y="192" width="48" height="64"><properties><property name="kind" value="exit"/><property name="room" type="int" value="13"/><property name="flag" type="int" value="16"/></properties></object>
  </objectgroup>
  <objectgroup id="4" name="Background Placements">
-  <object id="63" name="wall_clock-0-0" type="background_placement" x="8" y="24" width="16" height="16"><properties><property name="component" value="wall_clock"/><property name="chamber" type="int" value="0"/><property name="room" type="int" value="0"/><property name="rooms" value="0"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
-  <object id="64" name="wall_clock-1-0" type="background_placement" x="88" y="24" width="16" height="16"><properties><property name="component" value="wall_clock"/><property name="chamber" type="int" value="1"/><property name="room" type="int" value="1"/><property name="rooms" value="1,2"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
-  <object id="65" name="wall_mirror-4-0" type="background_placement" x="8" y="88" width="16" height="16"><properties><property name="component" value="wall_mirror"/><property name="chamber" type="int" value="4"/><property name="room" type="int" value="4"/><property name="rooms" value="4,5"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
-  <object id="66" name="wall_mirror-6-0" type="background_placement" x="168" y="88" width="16" height="16"><properties><property name="component" value="wall_mirror"/><property name="chamber" type="int" value="6"/><property name="room" type="int" value="6"/><property name="rooms" value="6"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
-  <object id="67" name="wall_mirror-7-0" type="background_placement" x="248" y="88" width="16" height="16"><properties><property name="component" value="wall_mirror"/><property name="chamber" type="int" value="7"/><property name="room" type="int" value="7"/><property name="rooms" value="7"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
-  <object id="68" name="wall_mirror-8-0" type="background_placement" x="120" y="152" width="16" height="16"><properties><property name="component" value="wall_mirror"/><property name="chamber" type="int" value="8"/><property name="room" type="int" value="9"/><property name="rooms" value="8,9"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
-  <object id="69" name="wall_clock-12-0" type="background_placement" x="8" y="216" width="16" height="16"><properties><property name="component" value="wall_clock"/><property name="chamber" type="int" value="12"/><property name="room" type="int" value="12"/><property name="rooms" value="12"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
-  <object id="70" name="wall_clock-15-0" type="background_placement" x="264" y="216" width="16" height="16"><properties><property name="component" value="wall_clock"/><property name="chamber" type="int" value="15"/><property name="room" type="int" value="15"/><property name="rooms" value="15"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
+  <object id="63" name="patio_exit_awning-13-0" type="background_placement" x="80" y="208" width="32" height="16"><properties><property name="component" value="patio_exit_awning"/><property name="chamber" type="int" value="13"/><property name="room" type="int" value="13"/><property name="rooms" value="13"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
+  <object id="64" name="patio_string_lights-0-0" type="background_placement" x="32" y="8" width="40" height="16"><properties><property name="component" value="patio_string_lights"/><property name="chamber" type="int" value="0"/><property name="room" type="int" value="0"/><property name="rooms" value="0"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
+  <object id="65" name="patio_string_lights-2-0" type="background_placement" x="192" y="8" width="40" height="16"><properties><property name="component" value="patio_string_lights"/><property name="chamber" type="int" value="2"/><property name="room" type="int" value="2"/><property name="rooms" value="2"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
+  <object id="66" name="patio_string_lights-7-0" type="background_placement" x="248" y="72" width="40" height="16"><properties><property name="component" value="patio_string_lights"/><property name="chamber" type="int" value="7"/><property name="room" type="int" value="7"/><property name="rooms" value="7"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
+  <object id="67" name="patio_string_lights-9-0" type="background_placement" x="104" y="136" width="40" height="16"><properties><property name="component" value="patio_string_lights"/><property name="chamber" type="int" value="9"/><property name="room" type="int" value="9"/><property name="rooms" value="9"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
+  <object id="68" name="patio_string_lights-10-0" type="background_placement" x="168" y="136" width="40" height="16"><properties><property name="component" value="patio_string_lights"/><property name="chamber" type="int" value="10"/><property name="room" type="int" value="10"/><property name="rooms" value="10"/><property name="instance" type="int" value="0"/><property name="instances" type="int" value="1"/></properties></object>
  </objectgroup>
  <objectgroup id="5" name="Furniture Placements">
-  <object id="71" name="dining_chair-0" type="furniture_placement" x="8" y="40" width="16" height="16"><properties><property name="component" value="dining_chair"/><property name="orientation" value="back_left"/><property name="room" type="int" value="0"/><property name="floor_y" type="int" value="7"/></properties></object>
-  <object id="72" name="dining_counter-6" type="furniture_placement" x="168" y="104" width="32" height="16"><properties><property name="component" value="dining_counter"/><property name="orientation" value="default"/><property name="room" type="int" value="6"/><property name="floor_y" type="int" value="15"/></properties></object>
-  <object id="73" name="dining_chair-7" type="furniture_placement" x="248" y="104" width="16" height="16"><properties><property name="component" value="dining_chair"/><property name="orientation" value="back_left"/><property name="room" type="int" value="7"/><property name="floor_y" type="int" value="15"/></properties></object>
-  <object id="74" name="dining_chair-11" type="furniture_placement" x="264" y="168" width="16" height="16"><properties><property name="component" value="dining_chair"/><property name="orientation" value="back_right"/><property name="room" type="int" value="11"/><property name="floor_y" type="int" value="23"/></properties></object>
-  <object id="75" name="dining_chair-12" type="furniture_placement" x="8" y="232" width="16" height="16"><properties><property name="component" value="dining_chair"/><property name="orientation" value="back_left"/><property name="room" type="int" value="12"/><property name="floor_y" type="int" value="31"/></properties></object>
-  <object id="76" name="dining_chair-15" type="furniture_placement" x="264" y="232" width="16" height="16"><properties><property name="component" value="dining_chair"/><property name="orientation" value="back_right"/><property name="room" type="int" value="15"/><property name="floor_y" type="int" value="31"/></properties></object>
- </objectgroup>
- <objectgroup id="6" name="Wallpaper Placements">
-  <object id="77" name="wallpaper-0-0" type="wallpaper_placement" x="48" y="8" width="8" height="8"><properties><property name="chamber" type="int" value="0"/><property name="room" type="int" value="0"/><property name="rooms" value="0"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="78" name="wallpaper-1-1" type="wallpaper_placement" x="224" y="8" width="8" height="8"><properties><property name="chamber" type="int" value="1"/><property name="room" type="int" value="2"/><property name="rooms" value="1,2"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="79" name="wallpaper-1-2" type="wallpaper_placement" x="128" y="8" width="8" height="8"><properties><property name="chamber" type="int" value="1"/><property name="room" type="int" value="1"/><property name="rooms" value="1,2"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="80" name="wallpaper-3-3" type="wallpaper_placement" x="288" y="8" width="8" height="8"><properties><property name="chamber" type="int" value="3"/><property name="room" type="int" value="3"/><property name="rooms" value="3"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="81" name="wallpaper-4-4" type="wallpaper_placement" x="16" y="72" width="8" height="8"><properties><property name="chamber" type="int" value="4"/><property name="room" type="int" value="4"/><property name="rooms" value="4,5"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="82" name="wallpaper-6-5" type="wallpaper_placement" x="176" y="72" width="8" height="8"><properties><property name="chamber" type="int" value="6"/><property name="room" type="int" value="6"/><property name="rooms" value="6"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="83" name="wallpaper-7-6" type="wallpaper_placement" x="256" y="72" width="8" height="8"><properties><property name="chamber" type="int" value="7"/><property name="room" type="int" value="7"/><property name="rooms" value="7"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="84" name="wallpaper-8-7" type="wallpaper_placement" x="16" y="160" width="8" height="8"><properties><property name="chamber" type="int" value="8"/><property name="room" type="int" value="8"/><property name="rooms" value="8,9"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="85" name="wallpaper-8-8" type="wallpaper_placement" x="16" y="136" width="8" height="8"><properties><property name="chamber" type="int" value="8"/><property name="room" type="int" value="8"/><property name="rooms" value="8,9"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="86" name="wallpaper-10-9" type="wallpaper_placement" x="176" y="136" width="8" height="8"><properties><property name="chamber" type="int" value="10"/><property name="room" type="int" value="10"/><property name="rooms" value="10,11"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="87" name="wallpaper-10-10" type="wallpaper_placement" x="304" y="136" width="8" height="8"><properties><property name="chamber" type="int" value="10"/><property name="room" type="int" value="11"/><property name="rooms" value="10,11"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="88" name="wallpaper-12-11" type="wallpaper_placement" x="16" y="200" width="8" height="8"><properties><property name="chamber" type="int" value="12"/><property name="room" type="int" value="12"/><property name="rooms" value="12"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="89" name="wallpaper-13-12" type="wallpaper_placement" x="224" y="200" width="8" height="8"><properties><property name="chamber" type="int" value="13"/><property name="room" type="int" value="14"/><property name="rooms" value="13,14"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="90" name="wallpaper-13-13" type="wallpaper_placement" x="192" y="224" width="8" height="8"><properties><property name="chamber" type="int" value="13"/><property name="room" type="int" value="14"/><property name="rooms" value="13,14"/><property name="tile" type="int" value="80"/></properties></object>
-  <object id="91" name="wallpaper-15-14" type="wallpaper_placement" x="288" y="200" width="8" height="8"><properties><property name="chamber" type="int" value="15"/><property name="room" type="int" value="15"/><property name="rooms" value="15"/><property name="tile" type="int" value="80"/></properties></object>
+  <object id="69" name="patio_chair-0" type="furniture_placement" x="8" y="40" width="16" height="16"><properties><property name="component" value="patio_chair"/><property name="orientation" value="back_left"/><property name="room" type="int" value="0"/><property name="floor_y" type="int" value="7"/></properties></object>
+  <object id="70" name="patio_planter-6" type="furniture_placement" x="168" y="104" width="32" height="16"><properties><property name="component" value="patio_planter"/><property name="orientation" value="default"/><property name="room" type="int" value="6"/><property name="floor_y" type="int" value="15"/></properties></object>
+  <object id="71" name="patio_chair-7" type="furniture_placement" x="248" y="104" width="16" height="16"><properties><property name="component" value="patio_chair"/><property name="orientation" value="back_left"/><property name="room" type="int" value="7"/><property name="floor_y" type="int" value="15"/></properties></object>
+  <object id="72" name="patio_bench-11" type="furniture_placement" x="264" y="168" width="40" height="16"><properties><property name="component" value="patio_bench"/><property name="orientation" value="default"/><property name="room" type="int" value="11"/><property name="floor_y" type="int" value="23"/></properties></object>
+  <object id="73" name="patio_bench-12" type="furniture_placement" x="16" y="232" width="40" height="16"><properties><property name="component" value="patio_bench"/><property name="orientation" value="default"/><property name="room" type="int" value="12"/><property name="floor_y" type="int" value="31"/></properties></object>
+  <object id="74" name="patio_chair-15" type="furniture_placement" x="264" y="232" width="16" height="16"><properties><property name="component" value="patio_chair"/><property name="orientation" value="back_right"/><property name="room" type="int" value="15"/><property name="floor_y" type="int" value="31"/></properties></object>
  </objectgroup>
  <objectgroup id="7" name="Mob Spawns">
-  <object id="92" name="weiner-10" type="mob_spawn" x="200" y="136" width="16" height="16"><properties><property name="mob" value="weiner"/><property name="room" type="int" value="10"/><property name="direction" value="left"/><property name="frequency" type="int" value="8"/></properties></object>
-  <object id="93" name="weiner-2" type="mob_spawn" x="208" y="8" width="16" height="16"><properties><property name="mob" value="weiner"/><property name="room" type="int" value="2"/><property name="direction" value="left"/><property name="frequency" type="int" value="8"/></properties></object>
+  <object id="75" name="weiner-10" type="mob_spawn" x="200" y="136" width="16" height="16"><properties><property name="mob" value="weiner"/><property name="room" type="int" value="10"/><property name="direction" value="left"/><property name="frequency" type="int" value="8"/></properties></object>
+  <object id="76" name="weiner-2" type="mob_spawn" x="208" y="8" width="16" height="16"><properties><property name="mob" value="weiner"/><property name="room" type="int" value="2"/><property name="direction" value="left"/><property name="frequency" type="int" value="8"/></properties></object>
  </objectgroup>
  <objectgroup id="8" name="Treasure Eggs">
-  <object id="94" name="treasure-egg-7-0" type="treasure_egg" x="288" y="80" width="16" height="16"><properties><property name="room" type="int" value="7"/><property name="distance_from_critical_route" type="int" value="2"/><property name="contents" value="heart"/></properties></object>
-  <object id="95" name="treasure-egg-0-1" type="treasure_egg" x="48" y="16" width="16" height="16"><properties><property name="room" type="int" value="0"/><property name="distance_from_critical_route" type="int" value="1"/><property name="contents" value="key"/></properties></object>
-  <object id="96" name="treasure-egg-6-2" type="treasure_egg" x="168" y="88" width="16" height="16"><properties><property name="room" type="int" value="6"/><property name="distance_from_critical_route" type="int" value="1"/><property name="contents" value="heart"/></properties></object>
+  <object id="77" name="treasure-egg-7-0" type="treasure_egg" x="288" y="80" width="16" height="16"><properties><property name="room" type="int" value="7"/><property name="distance_from_critical_route" type="int" value="2"/><property name="contents" value="heart"/></properties></object>
+  <object id="78" name="treasure-egg-0-1" type="treasure_egg" x="48" y="16" width="16" height="16"><properties><property name="room" type="int" value="0"/><property name="distance_from_critical_route" type="int" value="1"/><property name="contents" value="key"/></properties></object>
+  <object id="79" name="treasure-egg-15-2" type="treasure_egg" x="280" y="208" width="16" height="16"><properties><property name="room" type="int" value="15"/><property name="distance_from_critical_route" type="int" value="1"/><property name="contents" value="empty"/></properties></object>
  </objectgroup>
 </map>
