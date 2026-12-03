@@ -1,6 +1,6 @@
 # Kitchen visual pilot
 
-Status: **visual direction accepted; geometry constraint recorded**
+Status: **visual direction accepted; promoted to authoritative vocabulary**
 
 Kitchen keeps the shared topology, structural collision, one-way traversal,
 locked exit, and Treasure Egg behavior. This pilot tests a commercial-kitchen
@@ -34,5 +34,6 @@ profiles.
 | Utensil rail | 5×2 | Passable high-wall cosmetic |
 
 `gfx/kitchen_visual_pilot.png` presents the vocabulary at native 160×144
-resolution. Tile deduplication, permanent footprints, atlas allocation,
-manifests, and fixtures remain ahead of populating the reserved bank.
+resolution. The accepted geometry, footprints, and permanent local BG IDs now
+live in `docs/KITCHEN_VISUAL_VOCABULARY.md`. Atlas art, manifests, and fixtures
+remain ahead of populating the reserved bank.

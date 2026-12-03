@@ -234,8 +234,9 @@ combined change. Keep the gallery → review → runtime → parity → playtest
    A review-only Kitchen pilot now tests glazed rear tile, heavier tiled
    structure, stainless work surfaces, and sparse wall-mounted equipment at
    native resolution. The visual direction is accepted and ROMX bank 3 is now
-   reserved for Kitchen; permanent atlas IDs remain unassigned until the
-   actual Kitchen sheet is designed.
+   reserved for Kitchen. Permanent Kitchen-local BG IDs are allocated with 21
+   growth slots while preserving the shared structural, exit, and font ranges.
+   Next, implement `gfx/kitchen.png` with matching TSX and collision metadata.
 
 Do not replace free-floating traversal platforms wholesale while dressing rooms.
 Floor-level furniture cannot supply the same ascent routes; replacing those

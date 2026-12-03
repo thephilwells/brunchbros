@@ -12,8 +12,8 @@ Kitchen-specific generation data. Actor/runtime code remains in bank 1 and
 shared generation remains in bank 2.
 
 **Why:** Reserving the bank now gives the reviewed biome a clear ownership
-boundary without allocating banks to hypothetical future content. Permanent
-Kitchen atlas IDs remain a separate asset-design decision.
+boundary without allocating banks to hypothetical future content. Kitchen's
+permanent local BG IDs are recorded separately in its visual vocabulary.
 
 **Status:** Reserved and empty. The production ROM still uses zero bytes in
 bank 3.
@@ -30,8 +30,8 @@ cosmetics, and encounter profiles without changing those geometric contracts.
 proven generation and traversal rules. Matching the existing tile thickness
 also keeps cross-biome parity and validation meaningful.
 
-**Status:** Accepted for the Kitchen visual pilot. ROMX bank 3 is reserved;
-Kitchen atlas IDs remain unassigned.
+**Status:** Accepted. ROMX bank 3 is reserved and the permanent Kitchen-local
+BG allocation is recorded in `docs/KITCHEN_VISUAL_VOCABULARY.md`.
 
 ## 2026-11-18 — Patio host composition precedes the RGBDS port
 
