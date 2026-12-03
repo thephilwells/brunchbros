@@ -95,8 +95,8 @@ generation lives in bank 2:
   `CurrentBiome`, and
   calls `LoadCurrentLevel`. The current progression table alternates
   `PATIO_1`, `PATIO_2`, `DINING_ROOM_1`, and `DINING_ROOM_2`. Production Patio
-  levels still use the Dining Room runtime composer while selecting their own
-  encounter rosters; the host composer now owns the approved Patio profile.
+  levels use the Patio runtime composer and presentation while selecting their
+  own encounter rosters.
 - **`UpdateSprites`** — projects `PlayerX`/`PlayerY` (world coordinates)
   into the four shadow-OAM entries that make up the 16×16 player and, while attacking,
   the adjacent four-entry pan composite, converting to
@@ -213,8 +213,8 @@ encounter eligibility. Generated `LevelProgression` and
 encounter roster. The host-side Patio composer retiles structural one-way
 ledges, applies Patio furniture and background manifests, adds its outdoor
 landscape, and preserves the shared reservation, mob, treasure, and traversal
-contracts. Production still dispatches Patio to the shared Dining Room runtime
-generator until the RGBDS composition port. See
+contracts. The RGBDS composer mirrors those rules in production and passes the
+fixed-seed parity suite. See
 `notes/2026-11-11-biome-architecture-budget.md` for the current bank budget.
 
 ## World vs. screen coordinates
@@ -230,6 +230,6 @@ pixels.
 
 ## Not yet in place
 
-- External runtime dumps for multiple golden seeds remain pending. Kitchen,
-  patio, and deep-freezer art remain unstarted.
-- Audio, collectible items, and non-dining biomes remain unimplemented.
+- External runtime dumps for multiple golden seeds remain pending. Kitchen and
+  deep-freezer art remain unstarted.
+- Audio remains unimplemented.

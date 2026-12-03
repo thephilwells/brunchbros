@@ -16,9 +16,10 @@ required mob or treasure population.
 without changing production or weakening hard encounter, key, heart, and
 traversal guarantees.
 
-**Status:** Host composition passes both Patio profiles across all 65,536
-seeds. Production remains on the Dining Room runtime composer until fixed-seed
-RGBDS parity is complete.
+**Status:** Complete. Host composition passes both Patio profiles across all
+65,536 seeds. The RGBDS composer passes fixed-seed parity and now supplies the
+production Patio levels with their accepted structural, furniture, background,
+mob, and treasure placement rules.
 
 ## 2026-11-11 — Level progression and biome profiles are data-driven
 
@@ -32,9 +33,10 @@ banked. Keeping progression and encounter eligibility in one manifest prevents
 runtime, host generation, and parity tooling from assigning different meanings
 to the same level-kind index.
 
-**Status:** Implemented. The first Patio content pass will introduce MBC5 and
-the bank ownership recorded in
-`notes/2026-11-11-biome-architecture-budget.md`.
+**Status:** Implemented. MBC5, the four-level progression queue, and Patio's
+production presentation are active. Patio fit in ROM0 and the shared generation
+bank, leaving the next ROMX bank unassigned until another biome has reviewed
+assets.
 
 ## 2026-10-27 — Every level exit requires one egg-dropped key
 

@@ -4,10 +4,9 @@ The production queue is now data-driven and begins:
 
 `PATIO_1 → PATIO_2 → DINING_ROOM_1 → DINING_ROOM_2`
 
-Until Patio assets and templates are authored, both Patio levels use the
-Dining Room tile, dressing, room-template, and shared 4×4 generation profiles.
-Their encounter profiles are already distinct: Patio 1 uses WEINER, while
-Patio 2 uses WEINER and BURGER.
+Both Patio levels now use the accepted Patio presentation and runtime composer
+over the shared 4×4 generation profile. Their encounter profiles remain
+distinct: Patio 1 uses WEINER, while Patio 2 uses WEINER and BURGER.
 
 ## Budget after the architecture pass
 
@@ -32,12 +31,13 @@ bank 2.
 - Bank 1 contains the accepted actor/runtime baseline.
 - Bank 2 contains shared level-generation code and generated room/template
   data.
-- Bank 3 is reserved for Patio tiles, dressing data, and Patio-specific
-  templates.
+- Patio presentation data fit in ROM0 and Patio composition fit in the shared
+  generation bank 2.
+- Bank 3 remains unassigned.
 - Later biome banks are assigned only when their reviewed assets exist.
 
 The physical ROM is 64 KiB because Game Boy ROM sizes are powers of two; bank
-3 is available in the same expansion.
+3 remains available in the same expansion.
 
 ## Budget after migration
 

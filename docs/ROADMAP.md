@@ -225,9 +225,11 @@ combined change. Keep the gallery → review → runtime → parity → playtest
    later work. The runtime queue now begins Patio 1 → Patio 2 → Dining Room 1 →
    Dining Room 2, with generated biome and roster profiles sourced from
    `data/biomes.json`. The approved Patio atlas, fixture vocabulary, host-side
-   seeded composer, 256-seed gallery, and exhaustive validation are complete.
-   Next, port Patio composition to RGBDS and prove fixed-seed parity before
-   changing production presentation.
+   seeded composer, 256-seed gallery, exhaustive validation, RGBDS composer,
+   fixed-seed parity, and production presentation are complete. Patio furniture,
+   mobs, and treasure eggs now retain their required clearances and distribute
+   eggs across distinct rooms where the generated layout permits. Next, record
+   the post-Patio bank and runtime budgets, then begin the Kitchen visual pilot.
 
 Do not replace free-floating traversal platforms wholesale while dressing rooms.
 Floor-level furniture cannot supply the same ascent routes; replacing those

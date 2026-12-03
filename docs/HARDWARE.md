@@ -63,7 +63,8 @@ than front-loading a full hardware manual before it's relevant.
   VRAM background map cannot extend the first one horizontally; `LCDC` selects
   one whole map at a time. Bidirectional horizontal streaming is implemented
   for the static dining-room fixture.
-- **ROM banking is planned but not switched dynamically yet.** ROM0 has 1,516
-  free bytes and the fixed ROMX bank 1 has 241. The first Patio content pass
-  will move to MBC5 and assign shared generation to bank 2 and Patio content to
-  bank 3. Precise CPU/VBlank cycle timing and audio channels remain pending.
+- **MBC5 banking is active.** ROM0 owns bank switching and cross-bank entry
+  points, bank 1 owns the actor/runtime baseline, and bank 2 owns shared level
+  generation including Patio composition. Patio presentation data remains in
+  ROM0, so bank 3 is still unassigned. Precise CPU/VBlank cycle timing and audio
+  channels remain pending.
