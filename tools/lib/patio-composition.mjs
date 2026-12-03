@@ -332,6 +332,7 @@ export function validatePatioComposition(level) {
   if (level.treasurePlacements.length !== level.treasurePopulationTarget) errors.push('Patio treasure population missed its target');
   if (!level.treasurePlacements.some(placement => placement.contents === 'heart')) errors.push('Patio has no heart-bearing egg');
   if (level.treasurePlacements.filter(placement => placement.contents === 'key').length !== 1) errors.push('Patio must contain exactly one key-bearing egg');
+  if (level.roomTreasureCandidateCounts.filter(Boolean).length >= level.treasurePlacements.length && new Set(level.treasurePlacements.map(placement => placement.room)).size !== level.treasurePlacements.length) errors.push('Patio treasure eggs reuse a room while unused eligible rooms remain');
   for (const placement of level.treasurePlacements) {
     for (let y = placement.y; y < placement.y + placement.height; y++) {
       for (let x = placement.x; x < placement.x + placement.width; x++) {

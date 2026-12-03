@@ -1,6 +1,6 @@
 SUMMARY:
 	ROM0: 12150 bytes used / 4234 free
-	ROMX: 24247 bytes used / 8521 free in 2 banks
+	ROMX: 24238 bytes used / 8530 free in 2 banks
 	WRAM0: 2866 bytes used / 1230 free
 	HRAM: 10 bytes used / 117 free
 
@@ -1522,7 +1522,7 @@ ROMX bank #2:
 	         $6479 = MobResultModulo
 	         $6484 = MobResultModulo.loop
 	         $648d = MobResultModulo.next
-	SECTION: $6491-$694d ($04bd bytes) ["Dining Room Treasure Generation"]
+	SECTION: $6491-$6944 ($04b4 bytes) ["Dining Room Treasure Generation"]
 	         $6491 = PlaceDiningRoomTreasure
 	         $6497 = PlaceDiningRoomTreasure.clearUsed
 	         $64bc = PlaceDiningRoomTreasure.countRooms
@@ -1562,39 +1562,39 @@ ROMX bank #2:
 	         $6728 = IsTreasureCandidate.invalid
 	         $672a = FindBestTreasureRoom
 	         $6731 = FindBestTreasureRoom.room
-	         $6766 = FindBestTreasureRoom.bestUnused
-	         $676a = FindBestTreasureRoom.score
-	         $6790 = FindBestTreasureRoom.chooseWithDistance
-	         $6794 = FindBestTreasureRoom.choose
-	         $67c5 = FindBestTreasureRoom.next
-	         $67d0 = ApplyTreasureInstanceSalt
-	         $67d6 = CreateSelectedTreasureEgg
-	         $67fc = VerifyMobParity
-	         $680b = VerifyMobParity.weiner
-	         $6825 = VerifyMobParity.skipWeiner
-	         $6831 = VerifyMobParity.finishWeiner
-	         $6838 = VerifyMobParity.burgers
-	         $6844 = VerifyMobParity.burger
-	         $685e = VerifyMobParity.skipBurger
-	         $6865 = VerifyMobParity.pancakes
-	         $6871 = VerifyMobParity.pancake
-	         $688b = VerifyMobParity.skipPancake
-	         $6892 = VerifyMobParity.friedEggs
-	         $689e = VerifyMobParity.friedEgg
-	         $68b8 = VerifyMobParity.skipFriedEgg
-	         $68bf = VerifyMobParity.discoFries
-	         $68cb = VerifyMobParity.discoFry
-	         $68e5 = VerifyMobParity.skipDiscoFry
-	         $68ec = VerifyMobParity.iceCubes
-	         $68f8 = VerifyMobParity.iceCube
-	         $6911 = VerifyMobParity.skipIceCube
-	         $6918 = VerifyMobParity.failed
-	         $691a = VerifyTreasureParity
-	         $6928 = VerifyTreasureParity.egg
-	         $6945 = VerifyTreasureParity.nextRecord
-	         $694c = VerifyTreasureParity.failed
-	EMPTY: $694e-$7fff ($16b2 bytes)
-	TOTAL EMPTY: $16b2 bytes
+	         $675d = FindBestTreasureRoom.distance
+	         $6765 = FindBestTreasureRoom.score
+	         $678b = FindBestTreasureRoom.chooseRank
+	         $6793 = FindBestTreasureRoom.choose
+	         $67bc = FindBestTreasureRoom.next
+	         $67c7 = ApplyTreasureInstanceSalt
+	         $67cd = CreateSelectedTreasureEgg
+	         $67f3 = VerifyMobParity
+	         $6802 = VerifyMobParity.weiner
+	         $681c = VerifyMobParity.skipWeiner
+	         $6828 = VerifyMobParity.finishWeiner
+	         $682f = VerifyMobParity.burgers
+	         $683b = VerifyMobParity.burger
+	         $6855 = VerifyMobParity.skipBurger
+	         $685c = VerifyMobParity.pancakes
+	         $6868 = VerifyMobParity.pancake
+	         $6882 = VerifyMobParity.skipPancake
+	         $6889 = VerifyMobParity.friedEggs
+	         $6895 = VerifyMobParity.friedEgg
+	         $68af = VerifyMobParity.skipFriedEgg
+	         $68b6 = VerifyMobParity.discoFries
+	         $68c2 = VerifyMobParity.discoFry
+	         $68dc = VerifyMobParity.skipDiscoFry
+	         $68e3 = VerifyMobParity.iceCubes
+	         $68ef = VerifyMobParity.iceCube
+	         $6908 = VerifyMobParity.skipIceCube
+	         $690f = VerifyMobParity.failed
+	         $6911 = VerifyTreasureParity
+	         $691f = VerifyTreasureParity.egg
+	         $693c = VerifyTreasureParity.nextRecord
+	         $6943 = VerifyTreasureParity.failed
+	EMPTY: $6945-$7fff ($16bb bytes)
+	TOTAL EMPTY: $16bb bytes
 
 WRAM0 bank #0:
 	SECTION: $c000-$c09f ($00a0 bytes) ["Shadow OAM"]

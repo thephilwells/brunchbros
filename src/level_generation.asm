@@ -5257,28 +5257,24 @@ FindBestTreasureRoom:
 	ld hl, TreasureRoomDistances
 	add hl, de
 	ld a, [hl]
-	ld b, a
-	ld a, [MobBestFound]
-	and a
-	jr z, .chooseWithDistance
-	ld a, [TreasureBestDistance]
-	cp a, b
-	jr c, .chooseWithDistance
-	jr nz, .next
+	ld c, a
 	ld hl, TreasureRoomUsed
 	add hl, de
 	ld a, [hl]
 	ld b, a
+	ld a, [MobBestFound]
+	and a
+	jr z, .chooseRank
 	ld a, [TreasureBestUsed]
+	cp a, b
+	jr z, .distance
 	and a
-	jr z, .bestUnused
-	ld a, b
-	and a
-	jr z, .choose
-	jr .score
-.bestUnused
-	ld a, b
-	and a
+	jr z, .next
+	jr .chooseRank
+.distance
+	ld a, [TreasureBestDistance]
+	cp a, c
+	jr c, .chooseRank
 	jr nz, .next
 .score
 	ld de, DINING_TREASURE_ROOM_SALT
@@ -5298,17 +5294,15 @@ FindBestTreasureRoom:
 	jr c, .next
 	jr z, .next
 	jr .choose
-.chooseWithDistance
-	ld a, b
+.chooseRank
+	ld a, c
 	ld [TreasureBestDistance], a
+	ld a, b
+	ld [TreasureBestUsed], a
 .choose
 	ld a, [GenerationRoom]
 	ld e, a
 	ld d, 0
-	ld hl, TreasureRoomUsed
-	add hl, de
-	ld a, [hl]
-	ld [TreasureBestUsed], a
 	ld a, [GenerationRoom]
 	ld [MobBestRoom], a
 	ld de, DINING_TREASURE_ROOM_SALT

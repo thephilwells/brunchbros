@@ -1,6 +1,6 @@
 SUMMARY:
 	ROM0: 12260 bytes used / 4124 free
-	ROMX: 22519 bytes used / 10249 free in 2 banks
+	ROMX: 22510 bytes used / 10258 free in 2 banks
 	WRAM0: 2866 bytes used / 1230 free
 	HRAM: 10 bytes used / 117 free
 
@@ -1473,7 +1473,7 @@ ROMX bank #2:
 	         $5da9 = MobResultModulo
 	         $5db4 = MobResultModulo.loop
 	         $5dbd = MobResultModulo.next
-	SECTION: $5dc1-$612b ($036b bytes) ["Dining Room Treasure Generation"]
+	SECTION: $5dc1-$6122 ($0362 bytes) ["Dining Room Treasure Generation"]
 	         $5dc1 = PlaceDiningRoomTreasure
 	         $5dc7 = PlaceDiningRoomTreasure.clearUsed
 	         $5dec = PlaceDiningRoomTreasure.countRooms
@@ -1513,59 +1513,59 @@ ROMX bank #2:
 	         $6058 = IsTreasureCandidate.invalid
 	         $605a = FindBestTreasureRoom
 	         $6061 = FindBestTreasureRoom.room
-	         $6096 = FindBestTreasureRoom.bestUnused
-	         $609a = FindBestTreasureRoom.score
-	         $60c0 = FindBestTreasureRoom.chooseWithDistance
-	         $60c4 = FindBestTreasureRoom.choose
-	         $60f5 = FindBestTreasureRoom.next
-	         $6100 = ApplyTreasureInstanceSalt
-	         $6106 = CreateSelectedTreasureEgg
-	SECTION: $612c-$628d ($0162 bytes) ["Level Generation Continued"]
-	         $612c = BitMasks
-	         $6134 = RoomDestinationPointers
-	         $6154 = RoomTemplatePointers
-	         $6172 = FurnitureRoomMix
-	         $6194 = DiningBackgroundWidths
-	         $6199 = DiningBackgroundHeights
-	         $619e = DiningBackgroundTopRows
-	         $61a3 = DiningBackgroundTilePointers
-	         $61ad = DiningBackgroundTiles0
-	         $61b5 = DiningBackgroundTiles1
-	         $61b9 = DiningBackgroundTiles2
-	         $61bd = DiningBackgroundTiles3
-	         $61bf = DiningBackgroundTiles4
-	         $61cb = DiningFurnitureWidths
-	         $61cf = DiningFurnitureHeights
-	         $61d3 = DiningFurnitureTilePointers
-	         $61db = DiningFurnitureAlternateTilePointers
-	         $61e3 = DiningFurnitureTiles0
-	         $61eb = DiningFurnitureTiles1
-	         $61ef = DiningFurnitureTiles1Alternate
-	         $61f3 = DiningFurnitureTiles2
-	         $61ff = DiningFurnitureTiles3
-	         $6207 = LevelMobRosterPointers
-	         $620f = LevelMobRoster_patio_1
-	         $6212 = LevelMobRoster_patio_2
-	         $6217 = LevelMobRoster_dining_room_1
-	         $621e = LevelMobRoster_dining_room_2
-	         $6227 = PatioFurnitureWidths
-	         $622b = PatioFurnitureHeights
-	         $622f = PatioFurnitureTilePointers
-	         $6237 = PatioFurnitureAlternateTilePointers
-	         $623f = PatioFurnitureTiles0
-	         $6247 = PatioFurnitureTiles1
-	         $624b = PatioFurnitureTiles1Alternate
-	         $624f = PatioFurnitureTiles2
-	         $6259 = PatioFurnitureTiles3
-	         $6261 = PatioBackgroundWidths
-	         $6264 = PatioBackgroundHeights
-	         $6267 = PatioBackgroundTilePointers
-	         $626d = PatioBackgroundTiles0
-	         $6275 = PatioBackgroundTiles1
-	         $627f = PatioBackgroundTiles2
-	         $628b = PatioCloudTiles
-	EMPTY: $628e-$7fff ($1d72 bytes)
-	TOTAL EMPTY: $1d72 bytes
+	         $608d = FindBestTreasureRoom.distance
+	         $6095 = FindBestTreasureRoom.score
+	         $60bb = FindBestTreasureRoom.chooseRank
+	         $60c3 = FindBestTreasureRoom.choose
+	         $60ec = FindBestTreasureRoom.next
+	         $60f7 = ApplyTreasureInstanceSalt
+	         $60fd = CreateSelectedTreasureEgg
+	SECTION: $6123-$6284 ($0162 bytes) ["Level Generation Continued"]
+	         $6123 = BitMasks
+	         $612b = RoomDestinationPointers
+	         $614b = RoomTemplatePointers
+	         $6169 = FurnitureRoomMix
+	         $618b = DiningBackgroundWidths
+	         $6190 = DiningBackgroundHeights
+	         $6195 = DiningBackgroundTopRows
+	         $619a = DiningBackgroundTilePointers
+	         $61a4 = DiningBackgroundTiles0
+	         $61ac = DiningBackgroundTiles1
+	         $61b0 = DiningBackgroundTiles2
+	         $61b4 = DiningBackgroundTiles3
+	         $61b6 = DiningBackgroundTiles4
+	         $61c2 = DiningFurnitureWidths
+	         $61c6 = DiningFurnitureHeights
+	         $61ca = DiningFurnitureTilePointers
+	         $61d2 = DiningFurnitureAlternateTilePointers
+	         $61da = DiningFurnitureTiles0
+	         $61e2 = DiningFurnitureTiles1
+	         $61e6 = DiningFurnitureTiles1Alternate
+	         $61ea = DiningFurnitureTiles2
+	         $61f6 = DiningFurnitureTiles3
+	         $61fe = LevelMobRosterPointers
+	         $6206 = LevelMobRoster_patio_1
+	         $6209 = LevelMobRoster_patio_2
+	         $620e = LevelMobRoster_dining_room_1
+	         $6215 = LevelMobRoster_dining_room_2
+	         $621e = PatioFurnitureWidths
+	         $6222 = PatioFurnitureHeights
+	         $6226 = PatioFurnitureTilePointers
+	         $622e = PatioFurnitureAlternateTilePointers
+	         $6236 = PatioFurnitureTiles0
+	         $623e = PatioFurnitureTiles1
+	         $6242 = PatioFurnitureTiles1Alternate
+	         $6246 = PatioFurnitureTiles2
+	         $6250 = PatioFurnitureTiles3
+	         $6258 = PatioBackgroundWidths
+	         $625b = PatioBackgroundHeights
+	         $625e = PatioBackgroundTilePointers
+	         $6264 = PatioBackgroundTiles0
+	         $626c = PatioBackgroundTiles1
+	         $6276 = PatioBackgroundTiles2
+	         $6282 = PatioCloudTiles
+	EMPTY: $6285-$7fff ($1d7b bytes)
+	TOTAL EMPTY: $1d7b bytes
 
 WRAM0 bank #0:
 	SECTION: $c000-$c09f ($00a0 bytes) ["Shadow OAM"]

@@ -543,7 +543,7 @@ function treasureSelections(level) {
   const placements = [];
   for (let instance = 0; instance < target; instance++) {
     const rooms = Array.from({ length: 16 }, (_, room) => ({ room, candidates: treasureCandidates(level, room, occupied) })).filter(entry => entry.candidates.length);
-    rooms.sort((left, right) => distances[right.room] - distances[left.room] || Number(placements.some(placement => placement.room === left.room)) - Number(placements.some(placement => placement.room === right.room)) || mixSelection(level.seed, left.room, TREASURE_MANIFEST.roomSalt ^ instance) - mixSelection(level.seed, right.room, TREASURE_MANIFEST.roomSalt ^ instance) || left.room - right.room);
+    rooms.sort((left, right) => Number(placements.some(placement => placement.room === left.room)) - Number(placements.some(placement => placement.room === right.room)) || distances[right.room] - distances[left.room] || mixSelection(level.seed, left.room, TREASURE_MANIFEST.roomSalt ^ instance) - mixSelection(level.seed, right.room, TREASURE_MANIFEST.roomSalt ^ instance) || left.room - right.room);
     const selected = rooms[0];
     if (!selected) break;
     const position = selected.candidates[mixSelection(level.seed, selected.room, TREASURE_MANIFEST.positionSalt ^ instance) % selected.candidates.length];
@@ -778,6 +778,7 @@ export function validateDiningRoomComposition(level) {
   if (!(level.treasurePlacements ?? []).length) errors.push('level has no treasure eggs');
   if (!(level.treasurePlacements ?? []).some(placement => placement.contents === 'heart')) errors.push('level has no heart-bearing egg');
   if ((level.treasurePlacements ?? []).filter(placement => placement.contents === 'key').length !== 1) errors.push('level does not have exactly one key-bearing egg');
+  if (level.roomTreasureCandidateCounts.filter(Boolean).length >= level.treasurePlacements.length && new Set(level.treasurePlacements.map(placement => placement.room)).size !== level.treasurePlacements.length) errors.push('treasure eggs reuse a room while unused eligible rooms remain');
   const occupiedTreasureCells = new Set();
   for (const placement of level.treasurePlacements ?? []) {
     if (!['heart', 'empty', 'key'].includes(placement.contents)) errors.push(`treasure egg in room ${placement.room} has unknown contents ${placement.contents}`);
