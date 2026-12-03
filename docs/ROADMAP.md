@@ -236,7 +236,9 @@ combined change. Keep the gallery → review → runtime → parity → playtest
    native resolution. The visual direction is accepted and ROMX bank 3 is now
    reserved for Kitchen. Permanent Kitchen-local BG IDs are allocated with 21
    growth slots while preserving the shared structural, exit, and font ranges.
-   Next, implement `gfx/kitchen.png` with matching TSX and collision metadata.
+   The base `gfx/kitchen.png` sheet, TSX metadata, and collision table now
+   implement the accepted structural/rear reskin and preserve shared exit/font
+   tiles byte-for-byte. Next, prove identical geometry in a focused fixture.
 
 Do not replace free-floating traversal platforms wholesale while dressing rooms.
 Floor-level furniture cannot supply the same ascent routes; replacing those

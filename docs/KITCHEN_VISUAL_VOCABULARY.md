@@ -1,6 +1,6 @@
 # Kitchen visual vocabulary
 
-Status: **accepted visual pilot; permanent atlas allocation recorded**
+Status: **base atlas and metadata implemented; furniture and cosmetics pending**
 
 Kitchen is a presentation reskin over the shared 4×4 topology and structural
 geometry. Tile meanings, floor and wall thickness, room templates, seams,
@@ -39,7 +39,8 @@ key readability.
 
 | IDs | Owner | Count |
 |---|---|---:|
-| 0–16 | Kitchen structural variants; shared neighbor-mask meanings | 17 |
+| 0 | Kitchen passable rear base | 1 |
+| 1–16 | Kitchen structural variants; shared neighbor-mask meanings | 16 |
 | 17–24 | Kitchen rear surfaces and trim; shared semantic roles | 8 |
 | 25–30 | Shared closed exit; unchanged | 6 |
 | 31 | Shared reserved slot | 1 |
@@ -60,7 +61,9 @@ and manifests are implemented.
 
 ## Implementation boundary
 
-This allocation reserves local BG IDs, not art bytes or placement rules. The
-Kitchen sheet will load one 128-tile atlas at a time, so these IDs do not consume
+`gfx/kitchen.png`, `gfx/kitchen.tsx`, and `build/kitchen_collision.bin` implement
+the structural, rear, shared exit, and shared font contracts. Furniture and
+cosmetic ranges remain passable blank placeholders until their incremental art
+steps. Kitchen loads one 128-tile atlas at a time, so these IDs do not consume
 OBJ VRAM. ROMX bank 3 owns the future Kitchen presentation and Kitchen-specific
 generation data.
