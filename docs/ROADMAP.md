@@ -231,7 +231,10 @@ combined change. Keep the gallery → review → runtime → parity → playtest
    eggs across distinct rooms where the generated layout permits. The
    post-Patio bank and runtime budgets are recorded, and the production build,
    all active focused fixtures, and the full host verification suite pass.
-   Next, begin the Kitchen visual pilot.
+   A review-only Kitchen pilot now tests glazed rear tile, heavier tiled
+   structure, stainless work surfaces, and sparse wall-mounted equipment at
+   native resolution. No Kitchen atlas IDs or ROM bank are assigned pending
+   visual approval.
 
 Do not replace free-floating traversal platforms wholesale while dressing rooms.
 Floor-level furniture cannot supply the same ascent routes; replacing those

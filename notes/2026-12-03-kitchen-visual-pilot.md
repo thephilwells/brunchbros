@@ -1,0 +1,38 @@
+# Kitchen visual pilot
+
+Status: **visual direction accepted; geometry constraint recorded**
+
+Kitchen keeps the shared topology, structural collision, one-way traversal,
+locked exit, and Treasure Egg behavior. This pilot tests a commercial-kitchen
+language before any atlas IDs or ROM bank are assigned.
+
+Kitchen is a biome reskin, not a new structural-generation model. Full-solid
+floors and walls retain the same tile thickness as Patio and Dining Room, and
+the existing room templates, seams, traversal clearances, placement fitting,
+and reachability calculations remain unchanged. Kitchen-specific variation is
+limited to presentation, optional furniture and cosmetics, and encounter
+profiles.
+
+## Proposed language
+
+- Glazed subway tile forms the quiet rear wall.
+- Heavier square tile with a dark contact edge distinguishes solid structure.
+- Stainless work surfaces use a dark landing edge and narrow pale highlight.
+- Large equipment stays rectilinear and denser than Patio furniture.
+- Wall cosmetics hang high and remain sparse enough for actor readability.
+
+## Pilot vocabulary
+
+| Family | Footprint | Proposed behavior |
+|---|---:|---|
+| Prep table | 5×3 | One-way worktop |
+| Range | 4×4 | One-way stovetop |
+| Sink counter | 6×4 | One-way countertop |
+| Vent hood | 4×3 | Passable wall cosmetic |
+| Order-ticket rail | 5×2 | Passable high-wall cosmetic |
+| Utensil rail | 5×2 | Passable high-wall cosmetic |
+
+`gfx/kitchen_visual_pilot.png` presents the vocabulary at native 160×144
+resolution. Approval of the visual direction precedes tile deduplication,
+permanent footprints, atlas allocation, manifests, fixtures, and bank
+ownership.

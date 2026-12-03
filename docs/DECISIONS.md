@@ -4,6 +4,21 @@ Short, dated records of engineering decisions actually made. Newest first.
 
 ---
 
+## 2026-12-03 — Kitchen preserves shared structural geometry
+
+**Decision:** Kitchen is a biome reskin over the established room topology and
+full-solid floor and wall thickness. It keeps the existing room templates,
+seams, traversal clearances, placement fitting, and reachability calculations.
+Kitchen may change structural pixels, rear surfaces, optional furniture,
+cosmetics, and encounter profiles without changing those geometric contracts.
+
+**Why:** A distinct Kitchen presentation does not justify recalculating the
+proven generation and traversal rules. Matching the existing tile thickness
+also keeps cross-biome parity and validation meaningful.
+
+**Status:** Accepted for the Kitchen visual pilot. No Kitchen atlas IDs or ROM
+bank are assigned yet.
+
 ## 2026-11-18 — Patio host composition precedes the RGBDS port
 
 **Decision:** Patio uses the shared 4×4 topology, reservations, traversal,
