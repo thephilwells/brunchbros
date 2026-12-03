@@ -59,6 +59,22 @@ for (let id = 1; id <= 16; id++) {
 }
 for (let id = 17; id < 128; id++) assert.equal(collision[id], 0);
 
+const patioCollision = readFileSync('build/patio_collision.bin');
+const patioFixture = readFileSync('build/patio_fixture.tilemap');
+const kitchenFixture = readFileSync('build/kitchen_structural_fixture.tilemap');
+assert.equal(kitchenFixture.length, 40 * 32);
+assert.equal(kitchenFixture.length, patioFixture.length);
+for (let index = 0; index < kitchenFixture.length; index++) {
+  assert.equal(collision[kitchenFixture[index]], patioCollision[patioFixture[index]], `collision mismatch at fixture cell ${index}`);
+  if (patioCollision[patioFixture[index]] === 1) assert.equal(kitchenFixture[index], patioFixture[index]);
+}
+
+const fixtureTmx = readFileSync('gfx/kitchen_structural_fixture.tmx', 'utf8');
+assert.match(fixtureTmx, /width="40" height="32"/);
+assert.match(fixtureTmx, /source="kitchen\.tsx"/);
+const fixtureReview = readPng('gfx/kitchen_structural_fixture_review.png');
+assert.deepEqual([fixtureReview.width, fixtureReview.height], [320, 256]);
+
 const sharedIds = [
   ...Array.from({ length: 6 }, (_, index) => 25 + index),
   ...Array.from({ length: 6 }, (_, index) => 81 + index),
@@ -84,4 +100,4 @@ for (const [start, end, owner] of [
   }
 }
 
-console.log('Kitchen atlas, metadata, collision table, and shared tile contracts verified.');
+console.log('Kitchen atlas, structural fixture parity, collision table, and shared tile contracts verified.');

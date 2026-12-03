@@ -1,6 +1,6 @@
 # Kitchen visual vocabulary
 
-Status: **base atlas and metadata implemented; furniture and cosmetics pending**
+Status: **structural atlas and collision parity verified; furniture and cosmetics pending**
 
 Kitchen is a presentation reskin over the shared 4×4 topology and structural
 geometry. Tile meanings, floor and wall thickness, room templates, seams,
@@ -67,3 +67,7 @@ cosmetic ranges remain passable blank placeholders until their incremental art
 steps. Kitchen loads one 128-tile atlas at a time, so these IDs do not consume
 OBJ VRAM. ROMX bank 3 owns the future Kitchen presentation and Kitchen-specific
 generation data.
+
+`gfx/kitchen_structural_fixture.tmx` reuses the accepted Patio fixture's solid
+cell map exactly. `tools/verify-kitchen.mjs` proves cell-for-cell collision
+parity while allowing only passable presentation tiles to differ.

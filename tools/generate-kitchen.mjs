@@ -71,12 +71,12 @@ function chunk(type, data) {
   return Buffer.concat([length, name, data, checksum]);
 }
 
-function encodePng() {
-  const rows = Buffer.alloc(height * (1 + width * 4));
-  for (let y = 0; y < height; y++) pixels.copy(rows, y * (1 + width * 4) + 1, y * width * 4, (y + 1) * width * 4);
+function encodeRgba(imageWidth, imageHeight, rgba) {
+  const rows = Buffer.alloc(imageHeight * (1 + imageWidth * 4));
+  for (let y = 0; y < imageHeight; y++) rgba.copy(rows, y * (1 + imageWidth * 4) + 1, y * imageWidth * 4, (y + 1) * imageWidth * 4);
   const header = Buffer.alloc(13);
-  header.writeUInt32BE(width, 0);
-  header.writeUInt32BE(height, 4);
+  header.writeUInt32BE(imageWidth, 0);
+  header.writeUInt32BE(imageHeight, 4);
   header[8] = 8;
   header[9] = 6;
   return Buffer.concat([
@@ -85,6 +85,21 @@ function encodePng() {
     chunk('IDAT', deflateSync(rows)),
     chunk('IEND', Buffer.alloc(0)),
   ]);
+}
+
+function renderTilemap(tilemap, mapWidth, mapHeight) {
+  const result = Buffer.alloc(mapWidth * 8 * mapHeight * 8 * 4);
+  for (let tileY = 0; tileY < mapHeight; tileY++) for (let tileX = 0; tileX < mapWidth; tileX++) {
+    const id = tilemap[tileY * mapWidth + tileX];
+    const atlasX = (id % 16) * 8;
+    const atlasY = Math.floor(id / 16) * 8;
+    for (let y = 0; y < 8; y++) {
+      const sourceOffset = ((atlasY + y) * width + atlasX) * 4;
+      const targetOffset = (((tileY * 8 + y) * mapWidth * 8) + tileX * 8) * 4;
+      pixels.copy(result, targetOffset, sourceOffset, sourceOffset + 32);
+    }
+  }
+  return result;
 }
 
 for (let id = 0; id < 128; id++) fill(id, 0);
@@ -195,7 +210,7 @@ const tileXml = Array.from({ length: 128 }, (_, id) => {
   return ` <tile id="${id}"><properties>${properties.join('')}</properties></tile>`;
 });
 
-writeFileSync('gfx/kitchen.png', encodePng());
+writeFileSync('gfx/kitchen.png', encodeRgba(width, height, pixels));
 writeFileSync('gfx/kitchen.tsx', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<tileset version="1.10" tiledversion="1.12.2" name="kitchen" tilewidth="8" tileheight="8" tilecount="128" columns="16">',
@@ -205,3 +220,30 @@ writeFileSync('gfx/kitchen.tsx', [
   '',
 ].join('\n'));
 writeFileSync('build/kitchen_collision.bin', collisions);
+
+const fixtureWidth = 40;
+const fixtureHeight = 32;
+const patioFixture = readFileSync('build/patio_fixture.tilemap');
+const patioCollision = readFileSync('build/patio_collision.bin');
+const fixture = Buffer.from(patioFixture.map((id, index) => {
+  if (patioCollision[id] === 1 || (id >= 25 && id <= 30)) return id;
+  const x = index % fixtureWidth;
+  const y = Math.floor(index / fixtureWidth);
+  return 17 + (y % 2) * 2 + (x % 2);
+}));
+const fixturePixels = renderTilemap(fixture, fixtureWidth, fixtureHeight);
+
+writeFileSync('gfx/kitchen_structural_fixture.tmx', [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  `<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="${fixtureWidth}" height="${fixtureHeight}" tilewidth="8" tileheight="8" infinite="0" backgroundcolor="#ffffff">`,
+  ' <tileset firstgid="1" source="kitchen.tsx"/>',
+  ` <layer id="1" name="Terrain" width="${fixtureWidth}" height="${fixtureHeight}">`,
+  '  <data encoding="csv">',
+  Array.from({ length: fixtureHeight }, (_, y) => Array.from(fixture.subarray(y * fixtureWidth, (y + 1) * fixtureWidth), id => id + 1).join(',')).join(',\n'),
+  '  </data>',
+  ' </layer>',
+  '</map>',
+  '',
+].join('\n'));
+writeFileSync('gfx/kitchen_structural_fixture_review.png', encodeRgba(fixtureWidth * 8, fixtureHeight * 8, fixturePixels));
+writeFileSync('build/kitchen_structural_fixture.tilemap', fixture);

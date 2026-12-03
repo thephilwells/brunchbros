@@ -238,7 +238,9 @@ combined change. Keep the gallery → review → runtime → parity → playtest
    growth slots while preserving the shared structural, exit, and font ranges.
    The base `gfx/kitchen.png` sheet, TSX metadata, and collision table now
    implement the accepted structural/rear reskin and preserve shared exit/font
-   tiles byte-for-byte. Next, prove identical geometry in a focused fixture.
+   tiles byte-for-byte. A focused Kitchen fixture now proves identical solid
+   occupancy, floor and wall thickness, seams, and exit collision against the
+   accepted Patio reference. Next, add Kitchen furniture incrementally.
 
 Do not replace free-floating traversal platforms wholesale while dressing rooms.
 Floor-level furniture cannot supply the same ascent routes; replacing those
