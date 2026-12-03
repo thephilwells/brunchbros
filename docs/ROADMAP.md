@@ -228,8 +228,10 @@ combined change. Keep the gallery → review → runtime → parity → playtest
    seeded composer, 256-seed gallery, exhaustive validation, RGBDS composer,
    fixed-seed parity, and production presentation are complete. Patio furniture,
    mobs, and treasure eggs now retain their required clearances and distribute
-   eggs across distinct rooms where the generated layout permits. Next, record
-   the post-Patio bank and runtime budgets, then begin the Kitchen visual pilot.
+   eggs across distinct rooms where the generated layout permits. The
+   post-Patio bank and runtime budgets are recorded, and the production build,
+   all active focused fixtures, and the full host verification suite pass.
+   Next, begin the Kitchen visual pilot.
 
 Do not replace free-floating traversal platforms wholesale while dressing rooms.
 Floor-level furniture cannot supply the same ascent routes; replacing those

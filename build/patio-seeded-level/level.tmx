@@ -33,8 +33,8 @@
 7,18,18,18,18,18,18,18,18,9,64,65,66,67,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,7,
 7,18,18,18,18,18,18,18,18,9,68,69,70,71,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,9,15,18,18,18,18,18,18,18,18,7,
 7,18,18,18,18,44,45,46,18,9,15,26,27,18,18,44,45,46,18,18,18,18,18,18,18,44,45,46,18,5,11,18,18,18,18,44,45,46,18,7,
-7,37,37,37,54,55,55,55,56,9,15,28,29,37,37,37,43,37,37,37,41,37,37,37,37,37,37,43,37,37,41,37,37,18,48,37,37,37,43,7,
-7,38,38,38,57,57,57,57,57,9,15,30,31,38,38,44,45,46,38,38,42,38,38,38,38,44,45,46,38,38,42,38,38,49,50,44,45,46,38,7,
+7,37,54,55,55,55,56,37,37,9,15,28,29,37,37,37,43,37,37,37,41,37,37,37,37,37,37,43,37,37,41,37,37,18,48,37,37,37,43,7,
+7,38,57,57,57,57,57,46,38,9,15,30,31,38,38,44,45,46,38,38,42,38,38,38,38,44,45,46,38,38,42,38,38,49,50,44,45,46,38,7,
 5,12,12,12,12,12,12,12,12,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11
   </data>
  </layer>
@@ -116,17 +116,17 @@
   <object id="69" name="patio_chair-0" type="furniture_placement" x="8" y="40" width="16" height="16"><properties><property name="component" value="patio_chair"/><property name="orientation" value="back_left"/><property name="room" type="int" value="0"/><property name="floor_y" type="int" value="7"/></properties></object>
   <object id="70" name="patio_planter-6" type="furniture_placement" x="168" y="104" width="32" height="16"><properties><property name="component" value="patio_planter"/><property name="orientation" value="default"/><property name="room" type="int" value="6"/><property name="floor_y" type="int" value="15"/></properties></object>
   <object id="71" name="patio_chair-7" type="furniture_placement" x="248" y="104" width="16" height="16"><properties><property name="component" value="patio_chair"/><property name="orientation" value="back_left"/><property name="room" type="int" value="7"/><property name="floor_y" type="int" value="15"/></properties></object>
-  <object id="72" name="patio_bench-11" type="furniture_placement" x="264" y="168" width="40" height="16"><properties><property name="component" value="patio_bench"/><property name="orientation" value="default"/><property name="room" type="int" value="11"/><property name="floor_y" type="int" value="22"/></properties></object>
-  <object id="73" name="patio_bench-12" type="furniture_placement" x="32" y="232" width="40" height="16"><properties><property name="component" value="patio_bench"/><property name="orientation" value="default"/><property name="room" type="int" value="12"/><property name="floor_y" type="int" value="30"/></properties></object>
+  <object id="72" name="patio_bench-11" type="furniture_placement" x="264" y="168" width="40" height="16"><properties><property name="component" value="patio_bench"/><property name="orientation" value="default"/><property name="room" type="int" value="11"/><property name="floor_y" type="int" value="23"/></properties></object>
+  <object id="73" name="patio_bench-12" type="furniture_placement" x="16" y="232" width="40" height="16"><properties><property name="component" value="patio_bench"/><property name="orientation" value="default"/><property name="room" type="int" value="12"/><property name="floor_y" type="int" value="31"/></properties></object>
   <object id="74" name="patio_chair-15" type="furniture_placement" x="264" y="232" width="16" height="16"><properties><property name="component" value="patio_chair"/><property name="orientation" value="back_right"/><property name="room" type="int" value="15"/><property name="floor_y" type="int" value="31"/></properties></object>
  </objectgroup>
  <objectgroup id="7" name="Mob Spawns">
   <object id="75" name="weiner-10" type="mob_spawn" x="200" y="136" width="16" height="16"><properties><property name="mob" value="weiner"/><property name="room" type="int" value="10"/><property name="direction" value="left"/><property name="frequency" type="int" value="8"/></properties></object>
-  <object id="76" name="weiner-2" type="mob_spawn" x="200" y="8" width="16" height="16"><properties><property name="mob" value="weiner"/><property name="room" type="int" value="2"/><property name="direction" value="left"/><property name="frequency" type="int" value="8"/></properties></object>
+  <object id="76" name="weiner-2" type="mob_spawn" x="208" y="8" width="16" height="16"><properties><property name="mob" value="weiner"/><property name="room" type="int" value="2"/><property name="direction" value="left"/><property name="frequency" type="int" value="8"/></properties></object>
  </objectgroup>
  <objectgroup id="8" name="Treasure Eggs">
   <object id="77" name="treasure-egg-7-0" type="treasure_egg" x="288" y="80" width="16" height="16"><properties><property name="room" type="int" value="7"/><property name="distance_from_critical_route" type="int" value="2"/><property name="contents" value="heart"/></properties></object>
   <object id="78" name="treasure-egg-0-1" type="treasure_egg" x="48" y="16" width="16" height="16"><properties><property name="room" type="int" value="0"/><property name="distance_from_critical_route" type="int" value="1"/><property name="contents" value="key"/></properties></object>
-  <object id="79" name="treasure-egg-6-2" type="treasure_egg" x="168" y="88" width="16" height="16"><properties><property name="room" type="int" value="6"/><property name="distance_from_critical_route" type="int" value="1"/><property name="contents" value="heart"/></properties></object>
+  <object id="79" name="treasure-egg-15-2" type="treasure_egg" x="280" y="208" width="16" height="16"><properties><property name="room" type="int" value="15"/><property name="distance_from_critical_route" type="int" value="1"/><property name="contents" value="empty"/></properties></object>
  </objectgroup>
 </map>

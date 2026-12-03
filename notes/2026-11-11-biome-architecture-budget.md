@@ -47,3 +47,24 @@ The physical ROM is 64 KiB because Game Boy ROM sizes are powers of two; bank
 - ROMX bank 3: 0 bytes used, 16,384 free
 - WRAM0: 2,734 bytes used, 1,362 free
 - HRAM: 10 bytes used, 117 free
+
+## Post-Patio production checkpoint — 2026-12-03
+
+| Resource | Used | Free |
+|---|---:|---:|
+| ROM0 | 12,260 bytes | 4,124 bytes |
+| ROMX bank 1 | 13,673 bytes | 2,711 bytes |
+| ROMX bank 2 | 8,837 bytes | 7,547 bytes |
+| ROMX bank 3 | 0 bytes | 16,384 bytes |
+| WRAM0 | 2,866 bytes | 1,230 bytes |
+| HRAM | 10 bytes | 117 bytes |
+| OBJ tile indices | 255 of 256 | 1 |
+| Shadow OAM entries | 12 reserved | 28 dynamic |
+
+Bank 3 remains unassigned. The 12 reserved OAM entries are four Chef entries,
+four pan entries, three heart entries, and one key entry. Dynamic actors share
+the remaining 28 entries; the DMG ten-sprites-per-scanline limit still applies.
+
+Production and all 13 active focused fixtures assemble, link, and pass
+`rgbfix`. The full host verification suite passes, including both Patio
+profiles and Dining Room composition across all 65,536 seeds.
