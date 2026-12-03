@@ -4,6 +4,20 @@ Short, dated records of engineering decisions actually made. Newest first.
 
 ---
 
+## 2026-12-03 — ROMX bank 3 is reserved for Kitchen
+
+**Decision:** The accepted Kitchen visual pilot satisfies the asset-review gate
+for bank ownership. ROMX bank 3 is reserved for Kitchen presentation and
+Kitchen-specific generation data. Actor/runtime code remains in bank 1 and
+shared generation remains in bank 2.
+
+**Why:** Reserving the bank now gives the reviewed biome a clear ownership
+boundary without allocating banks to hypothetical future content. Permanent
+Kitchen atlas IDs remain a separate asset-design decision.
+
+**Status:** Reserved and empty. The production ROM still uses zero bytes in
+bank 3.
+
 ## 2026-12-03 — Kitchen preserves shared structural geometry
 
 **Decision:** Kitchen is a biome reskin over the established room topology and
@@ -16,8 +30,8 @@ cosmetics, and encounter profiles without changing those geometric contracts.
 proven generation and traversal rules. Matching the existing tile thickness
 also keeps cross-biome parity and validation meaningful.
 
-**Status:** Accepted for the Kitchen visual pilot. No Kitchen atlas IDs or ROM
-bank are assigned yet.
+**Status:** Accepted for the Kitchen visual pilot. ROMX bank 3 is reserved;
+Kitchen atlas IDs remain unassigned.
 
 ## 2026-11-18 — Patio host composition precedes the RGBDS port
 

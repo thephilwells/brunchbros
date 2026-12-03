@@ -33,11 +33,12 @@ bank 2.
   data.
 - Patio presentation data fit in ROM0 and Patio composition fit in the shared
   generation bank 2.
-- Bank 3 remains unassigned.
+- Bank 3 is reserved for Kitchen presentation and Kitchen-specific generation
+  data after approval of the visual pilot.
 - Later biome banks are assigned only when their reviewed assets exist.
 
-The physical ROM is 64 KiB because Game Boy ROM sizes are powers of two; bank
-3 remains available in the same expansion.
+The physical ROM is 64 KiB because Game Boy ROM sizes are powers of two; the
+reserved Kitchen bank fits in the existing expansion.
 
 ## Budget after migration
 
@@ -61,9 +62,10 @@ The physical ROM is 64 KiB because Game Boy ROM sizes are powers of two; bank
 | OBJ tile indices | 255 of 256 | 1 |
 | Shadow OAM entries | 12 reserved | 28 dynamic |
 
-Bank 3 remains unassigned. The 12 reserved OAM entries are four Chef entries,
-four pan entries, three heart entries, and one key entry. Dynamic actors share
-the remaining 28 entries; the DMG ten-sprites-per-scanline limit still applies.
+Bank 3 is reserved for Kitchen and remains empty. The 12 reserved OAM entries
+are four Chef entries, four pan entries, three heart entries, and one key entry.
+Dynamic actors share the remaining 28 entries; the DMG ten-sprites-per-scanline
+limit still applies.
 
 Production and all 13 active focused fixtures assemble, link, and pass
 `rgbfix`. The full host verification suite passes, including both Patio

@@ -4,7 +4,8 @@ Status: **visual direction accepted; geometry constraint recorded**
 
 Kitchen keeps the shared topology, structural collision, one-way traversal,
 locked exit, and Treasure Egg behavior. This pilot tests a commercial-kitchen
-language before any atlas IDs or ROM bank are assigned.
+language before permanent atlas IDs are assigned. The accepted pilot reserves
+ROMX bank 3 for Kitchen presentation and Kitchen-specific generation data.
 
 Kitchen is a biome reskin, not a new structural-generation model. Full-solid
 floors and walls retain the same tile thickness as Patio and Dining Room, and
@@ -33,6 +34,5 @@ profiles.
 | Utensil rail | 5×2 | Passable high-wall cosmetic |
 
 `gfx/kitchen_visual_pilot.png` presents the vocabulary at native 160×144
-resolution. Approval of the visual direction precedes tile deduplication,
-permanent footprints, atlas allocation, manifests, fixtures, and bank
-ownership.
+resolution. Tile deduplication, permanent footprints, atlas allocation,
+manifests, and fixtures remain ahead of populating the reserved bank.

@@ -10,7 +10,8 @@ before.
 The runtime is split between `src/main.asm` and the included
 `src/level_generation.asm`. Main-loop code and shared background data remain
 in ROM0, most actor runtime and OBJ assets live in bank 1, and shared level
-generation lives in bank 2:
+generation lives in bank 2. Bank 3 is reserved for the accepted Kitchen visual
+vocabulary but has no linked sections yet:
 
 - **WRAM0 state** — see Memory map below.
 - **Entry point (`$100`)** — the fixed `jp Start` + header padding every GB

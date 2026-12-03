@@ -66,5 +66,6 @@ than front-loading a full hardware manual before it's relevant.
 - **MBC5 banking is active.** ROM0 owns bank switching and cross-bank entry
   points, bank 1 owns the actor/runtime baseline, and bank 2 owns shared level
   generation including Patio composition. Patio presentation data remains in
-  ROM0, so bank 3 is still unassigned. Precise CPU/VBlank cycle timing and audio
-  channels remain pending.
+  ROM0. Bank 3 is reserved for Kitchen presentation and Kitchen-specific
+  generation data but remains empty until those reviewed assets are built.
+  Precise CPU/VBlank cycle timing and audio channels remain pending.

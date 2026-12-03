@@ -233,8 +233,9 @@ combined change. Keep the gallery → review → runtime → parity → playtest
    all active focused fixtures, and the full host verification suite pass.
    A review-only Kitchen pilot now tests glazed rear tile, heavier tiled
    structure, stainless work surfaces, and sparse wall-mounted equipment at
-   native resolution. No Kitchen atlas IDs or ROM bank are assigned pending
-   visual approval.
+   native resolution. The visual direction is accepted and ROMX bank 3 is now
+   reserved for Kitchen; permanent atlas IDs remain unassigned until the
+   actual Kitchen sheet is designed.
 
 Do not replace free-floating traversal platforms wholesale while dressing rooms.
 Floor-level furniture cannot supply the same ascent routes; replacing those
